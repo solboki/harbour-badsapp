@@ -1,5 +1,5 @@
 Name:       harbour-badsapp
-Version:    0.3.9
+Version:    0.3.10
 Release:    1
 Summary:    BadsApp, a WhatsApp client for Sailfish OS
 License:    MIT

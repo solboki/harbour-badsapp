@@ -425,7 +425,11 @@ var en = {
     "mediaOnCard": "Store media on the memory card",
     "mediaOnCardDesc": "New pictures, videos and files go to the BadsApp folder of the card. Those already received stay where they are.",
     "mediaNoCard": "No memory card found",
-    "aboutDonate": "Support the author of harbour-whatsapp"
+    "aboutDonate": "Support the author of harbour-whatsapp",
+    "settingsInterface": "Interface",
+    "settingsPrivacy": "Privacy",
+    "settingsDataUsage": "Data usage",
+    "gridSettings": "Grid settings"
 }
 
 var catalogs = {
@@ -846,7 +850,11 @@ var catalogs = {
         "mediaOnCard": "Medien auf der Speicherkarte ablegen",
         "mediaOnCardDesc": "Neue Bilder, Videos und Dateien kommen in den Ordner BadsApp der Karte. Bereits empfangene bleiben, wo sie sind.",
         "mediaNoCard": "Keine Speicherkarte gefunden",
-        "aboutDonate": "Den Autor von harbour-whatsapp unterstützen"
+        "aboutDonate": "Den Autor von harbour-whatsapp unterstützen",
+        "settingsInterface": "Oberfläche",
+        "settingsPrivacy": "Privatsphäre",
+        "settingsDataUsage": "Datennutzung",
+        "gridSettings": "Kachel-Einstellungen"
     },
     "fi": {
         "language": "Kieli",
@@ -1265,7 +1273,11 @@ var catalogs = {
         "mediaOnCard": "Tallenna media muistikortille",
         "mediaOnCardDesc": "Uudet kuvat, videot ja tiedostot menevät kortin BadsApp-kansioon. Jo vastaanotetut pysyvät paikallaan.",
         "mediaNoCard": "Muistikorttia ei löytynyt",
-        "aboutDonate": "Tue harbour-whatsapp-sovelluksen tekijää"
+        "aboutDonate": "Tue harbour-whatsapp-sovelluksen tekijää",
+        "settingsInterface": "Käyttöliittymä",
+        "settingsPrivacy": "Yksityisyys",
+        "settingsDataUsage": "Datan käyttö",
+        "gridSettings": "Ruudukon asetukset"
     },
     "sv": {
         "language": "Språk",
@@ -1684,7 +1696,11 @@ var catalogs = {
         "mediaOnCard": "Spara media på minneskortet",
         "mediaOnCardDesc": "Nya bilder, videor och filer hamnar i kortets BadsApp-mapp. Redan mottagna ligger kvar.",
         "mediaNoCard": "Inget minneskort hittades",
-        "aboutDonate": "Stöd upphovspersonen bakom harbour-whatsapp"
+        "aboutDonate": "Stöd upphovspersonen bakom harbour-whatsapp",
+        "settingsInterface": "Gränssnitt",
+        "settingsPrivacy": "Integritet",
+        "settingsDataUsage": "Dataanvändning",
+        "gridSettings": "Rutnätsinställningar"
     },
     "hu": {
         "language": "Nyelv",
@@ -2103,7 +2119,11 @@ var catalogs = {
         "mediaOnCard": "Média tárolása a memóriakártyán",
         "mediaOnCardDesc": "Az új képek, videók és fájlok a kártya BadsApp mappájába kerülnek. A már fogadottak a helyükön maradnak.",
         "mediaNoCard": "Nem található memóriakártya",
-        "aboutDonate": "A harbour-whatsapp szerzőjének támogatása"
+        "aboutDonate": "A harbour-whatsapp szerzőjének támogatása",
+        "settingsInterface": "Felület",
+        "settingsPrivacy": "Adatvédelem",
+        "settingsDataUsage": "Adathasználat",
+        "gridSettings": "Rács beállításai"
     },
     "ru": {
         "language": "Язык",
@@ -2522,7 +2542,11 @@ var catalogs = {
         "mediaOnCard": "Хранить медиа на карте памяти",
         "mediaOnCardDesc": "Новые фото, видео и файлы сохраняются в папку BadsApp на карте. Уже полученные остаются на месте.",
         "mediaNoCard": "Карта памяти не найдена",
-        "aboutDonate": "Поддержать автора harbour-whatsapp"
+        "aboutDonate": "Поддержать автора harbour-whatsapp",
+        "settingsInterface": "Интерфейс",
+        "settingsPrivacy": "Конфиденциальность",
+        "settingsDataUsage": "Использование данных",
+        "gridSettings": "Настройки сетки"
     },
     "fr": {
         "accounts": "Comptes",
@@ -2941,7 +2965,11 @@ var catalogs = {
         "mediaOnCard": "Stocker les médias sur la carte mémoire",
         "mediaOnCardDesc": "Les nouvelles images, vidéos et fichiers vont dans le dossier BadsApp de la carte. Ceux déjà reçus restent où ils sont.",
         "mediaNoCard": "Aucune carte mémoire trouvée",
-        "aboutDonate": "Soutenir l'auteur de harbour-whatsapp"
+        "aboutDonate": "Soutenir l'auteur de harbour-whatsapp",
+        "settingsInterface": "Interface",
+        "settingsPrivacy": "Confidentialité",
+        "settingsDataUsage": "Utilisation des données",
+        "gridSettings": "Réglages de la grille"
     },
     "la": {
         "language": "Lingua",
@@ -3360,7 +3388,11 @@ var catalogs = {
         "mediaOnCard": "Media in charta memoriae servare",
         "mediaOnCardDesc": "Novae imagines, pelliculae et fasciculi in capsam BadsApp chartae eunt. Iam accepta manent ubi sunt.",
         "mediaNoCard": "Charta memoriae non inventa",
-        "aboutDonate": "Auctorem harbour-whatsapp adiuva"
+        "aboutDonate": "Auctorem harbour-whatsapp adiuva",
+        "settingsInterface": "Facies",
+        "settingsPrivacy": "Secretum",
+        "settingsDataUsage": "Usus datorum",
+        "gridSettings": "Optiones craticulae"
     },
     "es": {
         "language": "Idioma",
@@ -3779,7 +3811,11 @@ var catalogs = {
         "mediaOnCard": "Guardar los archivos en la tarjeta de memoria",
         "mediaOnCardDesc": "Las nuevas imágenes, vídeos y archivos van a la carpeta BadsApp de la tarjeta. Los ya recibidos se quedan donde están.",
         "mediaNoCard": "No se ha encontrado ninguna tarjeta de memoria",
-        "aboutDonate": "Apoyar al autor de harbour-whatsapp"
+        "aboutDonate": "Apoyar al autor de harbour-whatsapp",
+        "settingsInterface": "Interfaz",
+        "settingsPrivacy": "Privacidad",
+        "settingsDataUsage": "Uso de datos",
+        "gridSettings": "Ajustes de la cuadrícula"
     },
     "it": {
         "language": "Lingua",
@@ -4198,7 +4234,11 @@ var catalogs = {
         "mediaOnCard": "Salva i media sulla scheda di memoria",
         "mediaOnCardDesc": "Nuove immagini, video e file vanno nella cartella BadsApp della scheda. Quelli già ricevuti restano dove sono.",
         "mediaNoCard": "Nessuna scheda di memoria trovata",
-        "aboutDonate": "Sostieni l'autore di harbour-whatsapp"
+        "aboutDonate": "Sostieni l'autore di harbour-whatsapp",
+        "settingsInterface": "Interfaccia",
+        "settingsPrivacy": "Privacy",
+        "settingsDataUsage": "Utilizzo dei dati",
+        "gridSettings": "Impostazioni della griglia"
     },
     "pt": {
         "language": "Idioma",
@@ -4617,7 +4657,11 @@ var catalogs = {
         "mediaOnCard": "Guardar multimédia no cartão de memória",
         "mediaOnCardDesc": "As novas imagens, vídeos e ficheiros vão para a pasta BadsApp do cartão. Os já recebidos ficam onde estão.",
         "mediaNoCard": "Nenhum cartão de memória encontrado",
-        "aboutDonate": "Apoiar o autor do harbour-whatsapp"
+        "aboutDonate": "Apoiar o autor do harbour-whatsapp",
+        "settingsInterface": "Interface",
+        "settingsPrivacy": "Privacidade",
+        "settingsDataUsage": "Utilização de dados",
+        "gridSettings": "Definições da grelha"
     },
     "nl": {
         "language": "Taal",
@@ -5036,7 +5080,11 @@ var catalogs = {
         "mediaOnCard": "Media op de geheugenkaart opslaan",
         "mediaOnCardDesc": "Nieuwe foto's, video's en bestanden gaan naar de map BadsApp op de kaart. Wat al ontvangen is, blijft staan.",
         "mediaNoCard": "Geen geheugenkaart gevonden",
-        "aboutDonate": "Steun de auteur van harbour-whatsapp"
+        "aboutDonate": "Steun de auteur van harbour-whatsapp",
+        "settingsInterface": "Interface",
+        "settingsPrivacy": "Privacy",
+        "settingsDataUsage": "Datagebruik",
+        "gridSettings": "Rasterinstellingen"
     },
     "pl": {
         "language": "Język",
@@ -5455,7 +5503,11 @@ var catalogs = {
         "mediaOnCard": "Zapisuj multimedia na karcie pamięci",
         "mediaOnCardDesc": "Nowe zdjęcia, filmy i pliki trafiają do folderu BadsApp na karcie. Już odebrane zostają na miejscu.",
         "mediaNoCard": "Nie znaleziono karty pamięci",
-        "aboutDonate": "Wesprzyj autora harbour-whatsapp"
+        "aboutDonate": "Wesprzyj autora harbour-whatsapp",
+        "settingsInterface": "Interfejs",
+        "settingsPrivacy": "Prywatność",
+        "settingsDataUsage": "Użycie danych",
+        "gridSettings": "Ustawienia siatki"
     },
     "tr": {
         "language": "Dil",
@@ -5874,7 +5926,11 @@ var catalogs = {
         "mediaOnCard": "Medyayı hafıza kartında sakla",
         "mediaOnCardDesc": "Yeni resimler, videolar ve dosyalar kartın BadsApp klasörüne gider. Daha önce alınanlar yerinde kalır.",
         "mediaNoCard": "Hafıza kartı bulunamadı",
-        "aboutDonate": "harbour-whatsapp yazarını destekle"
+        "aboutDonate": "harbour-whatsapp yazarını destekle",
+        "settingsInterface": "Arayüz",
+        "settingsPrivacy": "Gizlilik",
+        "settingsDataUsage": "Veri kullanımı",
+        "gridSettings": "Izgara ayarları"
     },
     "da": {
         "language": "Sprog",
@@ -6293,7 +6349,11 @@ var catalogs = {
         "mediaOnCard": "Gem medier på hukommelseskortet",
         "mediaOnCardDesc": "Nye billeder, videoer og filer lægges i kortets BadsApp-mappe. Allerede modtagne bliver, hvor de er.",
         "mediaNoCard": "Intet hukommelseskort fundet",
-        "aboutDonate": "Støt forfatteren af harbour-whatsapp"
+        "aboutDonate": "Støt forfatteren af harbour-whatsapp",
+        "settingsInterface": "Brugerflade",
+        "settingsPrivacy": "Privatliv",
+        "settingsDataUsage": "Dataforbrug",
+        "gridSettings": "Gitterindstillinger"
     },
     "nb": {
         "language": "Språk",
@@ -6712,7 +6772,11 @@ var catalogs = {
         "mediaOnCard": "Lagre medier på minnekortet",
         "mediaOnCardDesc": "Nye bilder, videoer og filer legges i BadsApp-mappen på kortet. Allerede mottatte blir der de er.",
         "mediaNoCard": "Fant ikke noe minnekort",
-        "aboutDonate": "Støtt forfatteren av harbour-whatsapp"
+        "aboutDonate": "Støtt forfatteren av harbour-whatsapp",
+        "settingsInterface": "Grensesnitt",
+        "settingsPrivacy": "Personvern",
+        "settingsDataUsage": "Databruk",
+        "gridSettings": "Rutenettinnstillinger"
     },
     "cs": {
         "language": "Jazyk",
@@ -7131,7 +7195,11 @@ var catalogs = {
         "mediaOnCard": "Ukládat média na paměťovou kartu",
         "mediaOnCardDesc": "Nové obrázky, videa a soubory se ukládají do složky BadsApp na kartě. Již přijaté zůstávají na místě.",
         "mediaNoCard": "Paměťová karta nenalezena",
-        "aboutDonate": "Podpořit autora harbour-whatsapp"
+        "aboutDonate": "Podpořit autora harbour-whatsapp",
+        "settingsInterface": "Rozhraní",
+        "settingsPrivacy": "Soukromí",
+        "settingsDataUsage": "Využití dat",
+        "gridSettings": "Nastavení mřížky"
     },
     "el": {
         "language": "Γλώσσα",
@@ -7550,7 +7618,11 @@ var catalogs = {
         "mediaOnCard": "Αποθήκευση πολυμέσων στην κάρτα μνήμης",
         "mediaOnCardDesc": "Οι νέες εικόνες, τα βίντεο και τα αρχεία πηγαίνουν στον φάκελο BadsApp της κάρτας. Όσα έχουν ήδη ληφθεί μένουν εκεί που είναι.",
         "mediaNoCard": "Δεν βρέθηκε κάρτα μνήμης",
-        "aboutDonate": "Υποστηρίξτε τον δημιουργό του harbour-whatsapp"
+        "aboutDonate": "Υποστηρίξτε τον δημιουργό του harbour-whatsapp",
+        "settingsInterface": "Διεπαφή",
+        "settingsPrivacy": "Απόρρητο",
+        "settingsDataUsage": "Χρήση δεδομένων",
+        "gridSettings": "Ρυθμίσεις πλέγματος"
     },
     "et": {
         "language": "Keel",
@@ -7969,7 +8041,11 @@ var catalogs = {
         "mediaOnCard": "Salvesta meedia mälukaardile",
         "mediaOnCardDesc": "Uued pildid, videod ja failid lähevad kaardi BadsApp-kausta. Juba saadud jäävad oma kohale.",
         "mediaNoCard": "Mälukaarti ei leitud",
-        "aboutDonate": "Toeta harbour-whatsapp autorit"
+        "aboutDonate": "Toeta harbour-whatsapp autorit",
+        "settingsInterface": "Kasutajaliides",
+        "settingsPrivacy": "Privaatsus",
+        "settingsDataUsage": "Andmekasutus",
+        "gridSettings": "Ruudustiku seaded"
     },
     "lv": {
         "language": "Valoda",
@@ -8388,7 +8464,11 @@ var catalogs = {
         "mediaOnCard": "Glabāt multividi atmiņas kartē",
         "mediaOnCardDesc": "Jauni attēli, video un faili nonāk kartes mapē BadsApp. Jau saņemtie paliek savā vietā.",
         "mediaNoCard": "Atmiņas karte nav atrasta",
-        "aboutDonate": "Atbalstīt harbour-whatsapp autoru"
+        "aboutDonate": "Atbalstīt harbour-whatsapp autoru",
+        "settingsInterface": "Saskarne",
+        "settingsPrivacy": "Privātums",
+        "settingsDataUsage": "Datu lietojums",
+        "gridSettings": "Režģa iestatījumi"
     },
     "lt": {
         "language": "Kalba",
@@ -8807,7 +8887,11 @@ var catalogs = {
         "mediaOnCard": "Laikyti mediją atminties kortelėje",
         "mediaOnCardDesc": "Nauji paveikslėliai, vaizdo įrašai ir failai keliauja į kortelės aplanką BadsApp. Jau gauti lieka savo vietoje.",
         "mediaNoCard": "Atminties kortelė nerasta",
-        "aboutDonate": "Paremti harbour-whatsapp autorių"
+        "aboutDonate": "Paremti harbour-whatsapp autorių",
+        "settingsInterface": "Sąsaja",
+        "settingsPrivacy": "Privatumas",
+        "settingsDataUsage": "Duomenų naudojimas",
+        "gridSettings": "Tinklelio nustatymai"
     },
     "sl": {
         "language": "Jezik",
@@ -9226,7 +9310,11 @@ var catalogs = {
         "mediaOnCard": "Shranjuj predstavnost na pomnilniško kartico",
         "mediaOnCardDesc": "Nove slike, videi in datoteke gredo v mapo BadsApp na kartici. Že prejete ostanejo, kjer so.",
         "mediaNoCard": "Pomnilniške kartice ni mogoče najti",
-        "aboutDonate": "Podpri avtorja harbour-whatsapp"
+        "aboutDonate": "Podpri avtorja harbour-whatsapp",
+        "settingsInterface": "Vmesnik",
+        "settingsPrivacy": "Zasebnost",
+        "settingsDataUsage": "Poraba podatkov",
+        "gridSettings": "Nastavitve mreže"
     },
     "zh": {
         "language": "语言",
@@ -9645,7 +9733,11 @@ var catalogs = {
         "mediaOnCard": "将媒体存储到存储卡",
         "mediaOnCardDesc": "新的图片、视频和文件将保存到存储卡的 BadsApp 文件夹。已接收的保持原位。",
         "mediaNoCard": "未找到存储卡",
-        "aboutDonate": "支持 harbour-whatsapp 的作者"
+        "aboutDonate": "支持 harbour-whatsapp 的作者",
+        "settingsInterface": "界面",
+        "settingsPrivacy": "隐私",
+        "settingsDataUsage": "数据使用",
+        "gridSettings": "网格设置"
     },
     "ar": {
         "accounts": "الحسابات",
@@ -10064,7 +10156,11 @@ var catalogs = {
         "mediaOnCard": "تخزين الوسائط على بطاقة الذاكرة",
         "mediaOnCardDesc": "الصور ومقاطع الفيديو والملفات الجديدة تُحفظ في مجلد BadsApp على البطاقة. ما تم استلامه سابقًا يبقى في مكانه.",
         "mediaNoCard": "لم يتم العثور على بطاقة ذاكرة",
-        "aboutDonate": "ادعم مؤلف harbour-whatsapp"
+        "aboutDonate": "ادعم مؤلف harbour-whatsapp",
+        "settingsInterface": "الواجهة",
+        "settingsPrivacy": "الخصوصية",
+        "settingsDataUsage": "استخدام البيانات",
+        "gridSettings": "إعدادات الشبكة"
     },
     "bg": {
         "accounts": "Профили",
@@ -10483,7 +10579,11 @@ var catalogs = {
         "mediaOnCard": "Съхраняване на медия на картата с памет",
         "mediaOnCardDesc": "Новите снимки, видеа и файлове отиват в папката BadsApp на картата. Вече получените остават на мястото си.",
         "mediaNoCard": "Не е намерена карта с памет",
-        "aboutDonate": "Подкрепете автора на harbour-whatsapp"
+        "aboutDonate": "Подкрепете автора на harbour-whatsapp",
+        "settingsInterface": "Интерфейс",
+        "settingsPrivacy": "Поверителност",
+        "settingsDataUsage": "Използване на данни",
+        "gridSettings": "Настройки на мрежата"
     },
     "bn": {
         "accounts": "অ্যাকাউন্ট",
@@ -10902,7 +11002,11 @@ var catalogs = {
         "mediaOnCard": "মেমরি কার্ডে মিডিয়া সংরক্ষণ করুন",
         "mediaOnCardDesc": "নতুন ছবি, ভিডিও ও ফাইল কার্ডের BadsApp ফোল্ডারে যাবে। আগে পাওয়াগুলো যেখানে আছে সেখানেই থাকবে।",
         "mediaNoCard": "কোনো মেমরি কার্ড পাওয়া যায়নি",
-        "aboutDonate": "harbour-whatsapp-এর লেখককে সহায়তা করুন"
+        "aboutDonate": "harbour-whatsapp-এর লেখককে সহায়তা করুন",
+        "settingsInterface": "ইন্টারফেস",
+        "settingsPrivacy": "গোপনীয়তা",
+        "settingsDataUsage": "ডেটা ব্যবহার",
+        "gridSettings": "গ্রিড সেটিংস"
     },
     "ca": {
         "accounts": "Comptes",
@@ -11321,7 +11425,11 @@ var catalogs = {
         "mediaOnCard": "Desa els fitxers multimèdia a la targeta de memòria",
         "mediaOnCardDesc": "Les imatges, vídeos i fitxers nous van a la carpeta BadsApp de la targeta. Els ja rebuts es queden on són.",
         "mediaNoCard": "No s'ha trobat cap targeta de memòria",
-        "aboutDonate": "Dona suport a l'autor de harbour-whatsapp"
+        "aboutDonate": "Dona suport a l'autor de harbour-whatsapp",
+        "settingsInterface": "Interfície",
+        "settingsPrivacy": "Privadesa",
+        "settingsDataUsage": "Ús de dades",
+        "gridSettings": "Configuració de la graella"
     },
     "eu": {
         "accounts": "Kontuak",
@@ -11740,7 +11848,11 @@ var catalogs = {
         "mediaOnCard": "Gorde multimedia memoria-txartelean",
         "mediaOnCardDesc": "Irudi, bideo eta fitxategi berriak txarteleko BadsApp karpetara doaz. Lehendik jasotakoak dauden lekuan geratzen dira.",
         "mediaNoCard": "Ez da memoria-txartelik aurkitu",
-        "aboutDonate": "Lagundu harbour-whatsapp-en egileari"
+        "aboutDonate": "Lagundu harbour-whatsapp-en egileari",
+        "settingsInterface": "Interfazea",
+        "settingsPrivacy": "Pribatutasuna",
+        "settingsDataUsage": "Datuen erabilera",
+        "gridSettings": "Saretaren ezarpenak"
     },
     "fa": {
         "accounts": "حساب‌ها",
@@ -12159,7 +12271,11 @@ var catalogs = {
         "mediaOnCard": "ذخیره رسانه‌ها روی کارت حافظه",
         "mediaOnCardDesc": "تصاویر، ویدیوها و فایل‌های جدید به پوشه BadsApp کارت می‌روند. موارد دریافت‌شده قبلی سر جای خود می‌مانند.",
         "mediaNoCard": "کارت حافظه‌ای پیدا نشد",
-        "aboutDonate": "حمایت از نویسنده harbour-whatsapp"
+        "aboutDonate": "حمایت از نویسنده harbour-whatsapp",
+        "settingsInterface": "رابط کاربری",
+        "settingsPrivacy": "حریم خصوصی",
+        "settingsDataUsage": "مصرف داده",
+        "gridSettings": "تنظیمات شبکه‌ای"
     },
     "gl": {
         "accounts": "Contas",
@@ -12578,7 +12694,11 @@ var catalogs = {
         "mediaOnCard": "Gardar os ficheiros multimedia na tarxeta de memoria",
         "mediaOnCardDesc": "As novas imaxes, vídeos e ficheiros van ao cartafol BadsApp da tarxeta. Os xa recibidos quedan onde están.",
         "mediaNoCard": "Non se atopou ningunha tarxeta de memoria",
-        "aboutDonate": "Apoiar o autor de harbour-whatsapp"
+        "aboutDonate": "Apoiar o autor de harbour-whatsapp",
+        "settingsInterface": "Interface",
+        "settingsPrivacy": "Privacidade",
+        "settingsDataUsage": "Uso de datos",
+        "gridSettings": "Axustes da grella"
     },
     "he": {
         "accounts": "חשבונות",
@@ -12997,7 +13117,11 @@ var catalogs = {
         "mediaOnCard": "שמירת מדיה בכרטיס הזיכרון",
         "mediaOnCardDesc": "תמונות, סרטונים וקבצים חדשים נשמרים בתיקיית BadsApp שבכרטיס. מה שכבר התקבל נשאר במקומו.",
         "mediaNoCard": "לא נמצא כרטיס זיכרון",
-        "aboutDonate": "תמיכה במחבר של harbour-whatsapp"
+        "aboutDonate": "תמיכה במחבר של harbour-whatsapp",
+        "settingsInterface": "ממשק",
+        "settingsPrivacy": "פרטיות",
+        "settingsDataUsage": "שימוש בנתונים",
+        "gridSettings": "הגדרות רשת"
     },
     "hi": {
         "accounts": "खाते",
@@ -13416,7 +13540,11 @@ var catalogs = {
         "mediaOnCard": "मीडिया को मेमोरी कार्ड पर रखें",
         "mediaOnCardDesc": "नई तस्वीरें, वीडियो और फ़ाइलें कार्ड के BadsApp फ़ोल्डर में जाती हैं। पहले से मिली फ़ाइलें वहीं रहती हैं।",
         "mediaNoCard": "कोई मेमोरी कार्ड नहीं मिला",
-        "aboutDonate": "harbour-whatsapp के लेखक का समर्थन करें"
+        "aboutDonate": "harbour-whatsapp के लेखक का समर्थन करें",
+        "settingsInterface": "इंटरफ़ेस",
+        "settingsPrivacy": "गोपनीयता",
+        "settingsDataUsage": "डेटा उपयोग",
+        "gridSettings": "ग्रिड सेटिंग्स"
     },
     "hr": {
         "accounts": "Računi",
@@ -13835,7 +13963,11 @@ var catalogs = {
         "mediaOnCard": "Spremaj medije na memorijsku karticu",
         "mediaOnCardDesc": "Nove slike, videozapisi i datoteke idu u mapu BadsApp na kartici. Već primljeni ostaju gdje jesu.",
         "mediaNoCard": "Memorijska kartica nije pronađena",
-        "aboutDonate": "Podrži autora harbour-whatsapp"
+        "aboutDonate": "Podrži autora harbour-whatsapp",
+        "settingsInterface": "Sučelje",
+        "settingsPrivacy": "Privatnost",
+        "settingsDataUsage": "Potrošnja podataka",
+        "gridSettings": "Postavke mreže"
     },
     "id": {
         "accounts": "Akun",
@@ -14254,7 +14386,11 @@ var catalogs = {
         "mediaOnCard": "Simpan media di kartu memori",
         "mediaOnCardDesc": "Gambar, video, dan berkas baru masuk ke folder BadsApp di kartu. Yang sudah diterima tetap di tempatnya.",
         "mediaNoCard": "Kartu memori tidak ditemukan",
-        "aboutDonate": "Dukung pembuat harbour-whatsapp"
+        "aboutDonate": "Dukung pembuat harbour-whatsapp",
+        "settingsInterface": "Antarmuka",
+        "settingsPrivacy": "Privasi",
+        "settingsDataUsage": "Penggunaan data",
+        "gridSettings": "Pengaturan kisi"
     },
     "ja": {
         "accounts": "アカウント",
@@ -14673,7 +14809,11 @@ var catalogs = {
         "mediaOnCard": "メディアをメモリーカードに保存",
         "mediaOnCardDesc": "新しい画像、動画、ファイルはカードの BadsApp フォルダに保存されます。受信済みのものはそのままです。",
         "mediaNoCard": "メモリーカードが見つかりません",
-        "aboutDonate": "harbour-whatsapp の作者を支援"
+        "aboutDonate": "harbour-whatsapp の作者を支援",
+        "settingsInterface": "インターフェース",
+        "settingsPrivacy": "プライバシー",
+        "settingsDataUsage": "データ使用量",
+        "gridSettings": "グリッド設定"
     },
     "ko": {
         "accounts": "계정",
@@ -15092,7 +15232,11 @@ var catalogs = {
         "mediaOnCard": "미디어를 메모리 카드에 저장",
         "mediaOnCardDesc": "새 사진, 동영상, 파일은 카드의 BadsApp 폴더에 저장됩니다. 이미 받은 항목은 그대로 유지됩니다.",
         "mediaNoCard": "메모리 카드를 찾을 수 없습니다",
-        "aboutDonate": "harbour-whatsapp 개발자 후원하기"
+        "aboutDonate": "harbour-whatsapp 개발자 후원하기",
+        "settingsInterface": "인터페이스",
+        "settingsPrivacy": "개인정보 보호",
+        "settingsDataUsage": "데이터 사용",
+        "gridSettings": "그리드 설정"
     },
     "ms": {
         "accounts": "Akaun",
@@ -15511,7 +15655,11 @@ var catalogs = {
         "mediaOnCard": "Simpan media pada kad memori",
         "mediaOnCardDesc": "Gambar, video dan fail baharu disimpan dalam folder BadsApp pada kad. Yang sudah diterima kekal di tempatnya.",
         "mediaNoCard": "Tiada kad memori ditemui",
-        "aboutDonate": "Sokong pengarang harbour-whatsapp"
+        "aboutDonate": "Sokong pengarang harbour-whatsapp",
+        "settingsInterface": "Antara muka",
+        "settingsPrivacy": "Privasi",
+        "settingsDataUsage": "Penggunaan data",
+        "gridSettings": "Tetapan grid"
     },
     "ro": {
         "accounts": "Conturi",
@@ -15930,7 +16078,11 @@ var catalogs = {
         "mediaOnCard": "Stochează conținutul media pe cardul de memorie",
         "mediaOnCardDesc": "Imaginile, videoclipurile și fișierele noi ajung în dosarul BadsApp de pe card. Cele deja primite rămân unde sunt.",
         "mediaNoCard": "Nu s-a găsit niciun card de memorie",
-        "aboutDonate": "Susține autorul harbour-whatsapp"
+        "aboutDonate": "Susține autorul harbour-whatsapp",
+        "settingsInterface": "Interfață",
+        "settingsPrivacy": "Confidențialitate",
+        "settingsDataUsage": "Utilizarea datelor",
+        "gridSettings": "Setări grilă"
     },
     "sk": {
         "accounts": "Účty",
@@ -16349,7 +16501,11 @@ var catalogs = {
         "mediaOnCard": "Ukladať médiá na pamäťovú kartu",
         "mediaOnCardDesc": "Nové obrázky, videá a súbory sa ukladajú do priečinka BadsApp na karte. Už prijaté zostávajú na mieste.",
         "mediaNoCard": "Pamäťová karta sa nenašla",
-        "aboutDonate": "Podporiť autora harbour-whatsapp"
+        "aboutDonate": "Podporiť autora harbour-whatsapp",
+        "settingsInterface": "Rozhranie",
+        "settingsPrivacy": "Súkromie",
+        "settingsDataUsage": "Využitie dát",
+        "gridSettings": "Nastavenia mriežky"
     },
     "sr": {
         "accounts": "Налози",
@@ -16768,7 +16924,11 @@ var catalogs = {
         "mediaOnCard": "Чувај медије на меморијској картици",
         "mediaOnCardDesc": "Нове слике, видео-снимци и датотеке иду у фасциклу BadsApp на картици. Већ примљени остају где јесу.",
         "mediaNoCard": "Меморијска картица није пронађена",
-        "aboutDonate": "Подржите аутора harbour-whatsapp"
+        "aboutDonate": "Подржите аутора harbour-whatsapp",
+        "settingsInterface": "Интерфејс",
+        "settingsPrivacy": "Приватност",
+        "settingsDataUsage": "Потрошња података",
+        "gridSettings": "Подешавања мреже"
     },
     "sw": {
         "accounts": "Akaunti",
@@ -17187,7 +17347,11 @@ var catalogs = {
         "mediaOnCard": "Hifadhi midia kwenye kadi ya kumbukumbu",
         "mediaOnCardDesc": "Picha, video na faili mpya huenda kwenye folda ya BadsApp ya kadi. Zilizopokelewa tayari hubaki zilipo.",
         "mediaNoCard": "Hakuna kadi ya kumbukumbu iliyopatikana",
-        "aboutDonate": "Msaidie mwandishi wa harbour-whatsapp"
+        "aboutDonate": "Msaidie mwandishi wa harbour-whatsapp",
+        "settingsInterface": "Kiolesura",
+        "settingsPrivacy": "Faragha",
+        "settingsDataUsage": "Matumizi ya data",
+        "gridSettings": "Mipangilio ya gridi"
     },
     "th": {
         "accounts": "บัญชี",
@@ -17606,7 +17770,11 @@ var catalogs = {
         "mediaOnCard": "เก็บสื่อไว้ในการ์ดหน่วยความจำ",
         "mediaOnCardDesc": "รูปภาพ วิดีโอ และไฟล์ใหม่จะถูกเก็บในโฟลเดอร์ BadsApp ของการ์ด ส่วนที่ได้รับแล้วจะอยู่ที่เดิม",
         "mediaNoCard": "ไม่พบการ์ดหน่วยความจำ",
-        "aboutDonate": "สนับสนุนผู้เขียน harbour-whatsapp"
+        "aboutDonate": "สนับสนุนผู้เขียน harbour-whatsapp",
+        "settingsInterface": "ส่วนติดต่อผู้ใช้",
+        "settingsPrivacy": "ความเป็นส่วนตัว",
+        "settingsDataUsage": "การใช้ข้อมูล",
+        "gridSettings": "การตั้งค่าตาราง"
     },
     "uk": {
         "accounts": "Облікові записи",
@@ -18025,7 +18193,11 @@ var catalogs = {
         "mediaOnCard": "Зберігати медіа на карті пам'яті",
         "mediaOnCardDesc": "Нові зображення, відео та файли потрапляють до теки BadsApp на карті. Уже отримані залишаються на місці.",
         "mediaNoCard": "Карту пам'яті не знайдено",
-        "aboutDonate": "Підтримати автора harbour-whatsapp"
+        "aboutDonate": "Підтримати автора harbour-whatsapp",
+        "settingsInterface": "Інтерфейс",
+        "settingsPrivacy": "Конфіденційність",
+        "settingsDataUsage": "Використання даних",
+        "gridSettings": "Налаштування сітки"
     },
     "ur": {
         "accounts": "اکاؤنٹس",
@@ -18444,7 +18616,11 @@ var catalogs = {
         "mediaOnCard": "میڈیا میموری کارڈ پر محفوظ کریں",
         "mediaOnCardDesc": "نئی تصاویر، ویڈیوز اور فائلیں کارڈ کے BadsApp فولڈر میں جاتی ہیں۔ پہلے سے موصول شدہ اپنی جگہ رہتی ہیں۔",
         "mediaNoCard": "کوئی میموری کارڈ نہیں ملا",
-        "aboutDonate": "harbour-whatsapp کے مصنف کی مدد کریں"
+        "aboutDonate": "harbour-whatsapp کے مصنف کی مدد کریں",
+        "settingsInterface": "انٹرفیس",
+        "settingsPrivacy": "رازداری",
+        "settingsDataUsage": "ڈیٹا کا استعمال",
+        "gridSettings": "گرڈ کی ترتیبات"
     },
     "vi": {
         "accounts": "Tài khoản",
@@ -18863,7 +19039,11 @@ var catalogs = {
         "mediaOnCard": "Lưu phương tiện vào thẻ nhớ",
         "mediaOnCardDesc": "Hình ảnh, video và tệp mới được lưu vào thư mục BadsApp trên thẻ. Những gì đã nhận vẫn ở nguyên chỗ cũ.",
         "mediaNoCard": "Không tìm thấy thẻ nhớ",
-        "aboutDonate": "Ủng hộ tác giả của harbour-whatsapp"
+        "aboutDonate": "Ủng hộ tác giả của harbour-whatsapp",
+        "settingsInterface": "Giao diện",
+        "settingsPrivacy": "Quyền riêng tư",
+        "settingsDataUsage": "Sử dụng dữ liệu",
+        "gridSettings": "Cài đặt lưới"
     },
     "yue": {
         "accounts": "帳戶",
@@ -19282,7 +19462,11 @@ var catalogs = {
         "mediaOnCard": "將媒體儲存落記憶卡",
         "mediaOnCardDesc": "新嘅圖片、影片同檔案會放喺記憶卡嘅 BadsApp 資料夾。已經收到嘅唔會郁。",
         "mediaNoCard": "搵唔到記憶卡",
-        "aboutDonate": "支持 harbour-whatsapp 嘅作者"
+        "aboutDonate": "支持 harbour-whatsapp 嘅作者",
+        "settingsInterface": "介面",
+        "settingsPrivacy": "私隱",
+        "settingsDataUsage": "數據用量",
+        "gridSettings": "格仔檢視設定"
     },
     "zh-HK": {
         "accounts": "帳戶",
@@ -19701,7 +19885,11 @@ var catalogs = {
         "mediaOnCard": "將媒體儲存到記憶卡",
         "mediaOnCardDesc": "新的圖片、影片和檔案會儲存到記憶卡的 BadsApp 資料夾。已接收的保持原位。",
         "mediaNoCard": "找不到記憶卡",
-        "aboutDonate": "支持 harbour-whatsapp 的作者"
+        "aboutDonate": "支持 harbour-whatsapp 的作者",
+        "settingsInterface": "介面",
+        "settingsPrivacy": "私隱",
+        "settingsDataUsage": "數據用量",
+        "gridSettings": "格狀檢視設定"
     },
     "zh-Hant": {
         "accounts": "帳號",
@@ -20120,7 +20308,11 @@ var catalogs = {
         "mediaOnCard": "將媒體儲存到記憶卡",
         "mediaOnCardDesc": "新的圖片、影片和檔案會存到記憶卡的 BadsApp 資料夾。已接收的維持原位。",
         "mediaNoCard": "找不到記憶卡",
-        "aboutDonate": "支持 harbour-whatsapp 的作者"
+        "aboutDonate": "支持 harbour-whatsapp 的作者",
+        "settingsInterface": "介面",
+        "settingsPrivacy": "隱私",
+        "settingsDataUsage": "數據用量",
+        "gridSettings": "格狀檢視設定"
     }
 }
 

@@ -602,7 +602,7 @@ ApplicationWindow {
     }
 
     Component {
-        id: extraSettingsPage
+        id: gridSettingsPage
         Page {
             allowedOrientations: orientationMask()
             SilicaFlickable {
@@ -613,7 +613,7 @@ ApplicationWindow {
                     id: extraCol
                     width: parent.width
 
-                    PageHeader { title: loc.moreSettings }
+                    PageHeader { title: loc.gridSettings }
 
                     ComboBox {
                         label: loc.tilesPerRow
@@ -642,224 +642,6 @@ ApplicationWindow {
                         }
                     }
 
-                    TextField {
-                        id: appNameField
-                        width: parent.width
-                        label: loc.appNameSetting
-                        placeholderText: "BadsApp"
-                        text: appDisplayName
-                        description: loc.appNameSettingDesc
-                        EnterKey.iconSource: "image://theme/icon-m-enter-accept"
-                        EnterKey.onClicked: focus = false
-                        onActiveFocusChanged: {
-                            if (activeFocus || !prefsLoaded) return
-                            var v = text.trim() === "" ? "BadsApp" : text.trim()
-                            if (appDisplayName !== v) {
-                                appDisplayName = v
-                                setPref("app_name", v)
-                            }
-                        }
-                    }
-
-                    // Der Name unter dem Startsymbol steht in der
-                    // Desktop-Datei und wird gelesen, bevor die App laeuft -
-                    // aendern kann ihn nur root. Die Datei ist aber
-                    // %config(noreplace) und %post fasst Name= nicht an,
-                    // deshalb ueberlebt die Aenderung jedes Update.
-                    BackgroundItem {
-                        width: parent.width
-                        height: renameCmdLabel.height + 2*Theme.paddingMedium
-                        onClicked: {
-                            var n = appNameField.text.trim()
-                            if (n === "") n = "WhatsSail"
-                            Clipboard.text = "devel-su sed -i 's/^Name=.*/Name=" + n
-                                             + "/' /usr/share/applications/harbour-badsapp.desktop"
-                            renameHint.text = loc.commandCopied
-                        }
-                        Label {
-                            id: renameCmdLabel
-                            x: Theme.horizontalPageMargin
-                            width: parent.width - 2*x
-                            wrapMode: Text.Wrap
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: "\u25b8 " + loc.copyRenameCmd
-                            color: Theme.highlightColor
-                            font.pixelSize: Theme.fontSizeSmall
-                        }
-                    }
-
-
-                    Label {
-                        id: renameHint
-                        x: Theme.horizontalPageMargin
-                        width: parent.width - 2*x
-                        text: ""
-                        visible: text !== ""
-                        wrapMode: Text.Wrap
-                        color: Theme.highlightColor
-                        font.pixelSize: Theme.fontSizeExtraSmall
-                    }
-
-                    Label {
-                        x: Theme.horizontalPageMargin
-                        width: parent.width - 2*x
-                        wrapMode: Text.Wrap
-                        font.pixelSize: Theme.fontSizeExtraSmall
-                        color: Theme.secondaryColor
-                        text: loc.renameIconHint
-                    }
-
-                    TextSwitch {
-                        text: loc.hideOnline
-                        description: loc.hideOnlineDesc
-                        checked: hideOnline
-                        onClicked: {
-                            hideOnline = checked
-                            setPref("hide_online", checked ? "1" : "0")
-                            globalNotice = loc.hideOnlineRestart
-                        }
-                    }
-
-                    TextSwitch {
-                        text: loc.statusByPerson
-                        description: loc.statusByPersonDesc
-                        checked: statusByPerson
-                        onClicked: {
-                            statusByPerson = checked
-                            setPref("status_by_person", checked ? "1" : "0")
-                        }
-                    }
-
-                    TextSwitch {
-                        text: loc.statusGrouping
-                        description: loc.statusGroupingDesc
-                        checked: statusGrouping
-                        onClicked: {
-                            statusGrouping = checked
-                            setPref("status_grouping", checked ? "1" : "0")
-                        }
-                    }
-
-                    ComboBox {
-                        id: navBarBox
-                        width: parent.width
-                        label: loc.navBarSize
-                        description: loc.navBarSizeDesc
-                        property bool synced: false
-                        function syncFromPrefs() {
-                            currentIndex = navBarSize === "small" ? 0
-                                         : (navBarSize === "medium" ? 1 : 2)
-                            synced = true
-                        }
-                        Component.onCompleted: syncFromPrefs()
-                        onCurrentIndexChanged: {
-                            // Erst nach dem Abgleich schreiben - sonst setzt
-                            // schon das Oeffnen der Seite den Wert auf den
-                            // ersten Eintrag der Liste
-                            if (!prefsLoaded || !synced) return
-                            var v = currentIndex === 0 ? "small"
-                                  : (currentIndex === 1 ? "medium" : "large")
-                            if (navBarSize !== v) {
-                                navBarSize = v
-                                setPref("navbar_size", v)
-                            }
-                        }
-                        menu: ContextMenu {
-                            MenuItem { text: loc.navBarSmall }
-                            MenuItem { text: loc.navBarMedium }
-                            MenuItem { text: loc.navBarLarge }
-                        }
-                    }
-
-                    TextSwitch {
-                        text: loc.forwardStay
-                        description: loc.forwardStayDesc
-                        checked: forwardStay
-                        onClicked: {
-                            forwardStay = checked
-                            setPref("forward_stay", checked ? "1" : "0")
-                        }
-                    }
-
-                    TextSwitch {
-                        text: loc.lineMode
-                        description: loc.lineModeDesc
-                        checked: lineMode
-                        onClicked: {
-                            lineMode = checked
-                            setPref("line_mode", checked ? "1" : "0")
-                        }
-
-                    }
-
-                    TextSwitch {
-                        text: loc.colorEmoji
-                        description: loc.colorEmojiDesc
-                        checked: emojiEnabled
-                        onClicked: {
-                            emojiEnabled = checked
-                            setPref("emoji", checked ? "1" : "0")
-                        }
-                    }
-
-                    ComboBox {
-                        id: orientationBox
-                        width: parent.width
-                        label: loc.orientation
-                        description: loc.orientationDesc
-                        function syncFromPrefs() {
-                            currentIndex = orientationPref === "portrait" ? 1
-                                         : (orientationPref === "landscape" ? 2 : 0)
-                        }
-                        property bool synced: false
-                        Component.onCompleted: { syncFromPrefs(); synced = true }
-                        onCurrentIndexChanged: {
-                            if (!prefsLoaded || !synced) return
-                            var v = currentIndex === 1 ? "portrait"
-                                  : (currentIndex === 2 ? "landscape" : "dynamic")
-                            if (orientationPref !== v) {
-                                orientationPref = v
-                                setPref("orientation", v)
-                            }
-                        }
-                        menu: ContextMenu {
-                            MenuItem { text: loc.orientationDynamic }
-                            MenuItem { text: loc.orientationPortrait }
-                            MenuItem { text: loc.orientationLandscape }
-                        }
-                    }
-
-                    ComboBox {
-                        id: attachBox
-                        width: parent.width
-                        label: loc.attachPicker
-                        description: loc.attachPickerDesc
-                        // Kein Binding auf currentIndex: Silicas ComboBox
-                        // weist ihn intern imperativ zu (s. Auto-Download-
-                        // Boxen) - deshalb synchron setzen, sobald die
-                        // Prefs da sind
-                        function syncFromPrefs() {
-                            currentIndex = attachPicker === "content" ? 1
-                                         : (attachPicker === "file" ? 2 : 0)
-                        }
-                        property bool synced: false
-                        Component.onCompleted: { syncFromPrefs(); synced = true }
-                        onCurrentIndexChanged: {
-                            if (!prefsLoaded || !synced) return
-                            var v = currentIndex === 1 ? "content"
-                                  : (currentIndex === 2 ? "file" : "ask")
-                            if (attachPicker !== v) {
-                                attachPicker = v
-                                setPref("attach_picker", v)
-                            }
-                        }
-                        menu: ContextMenu {
-                            MenuItem { text: loc.attachPickerAsk }
-                            MenuItem { text: loc.attachPickerContent }
-                            MenuItem { text: loc.attachPickerFile }
-                        }
-                    }
-
                     TextSwitch {
                         text: loc.topSwitcher
                         description: loc.topSwitcherDesc
@@ -868,33 +650,6 @@ ApplicationWindow {
                         onClicked: {
                             showViewSwitcher = !showViewSwitcher
                             setPref("top_switcher", showViewSwitcher ? "1" : "0")
-                        }
-                    }
-
-                    TextSwitch {
-                        text: loc.bottomBar
-                        description: loc.bottomBarDesc
-                        checked: showNavBar
-                        automaticCheck: false
-                        onClicked: {
-                            showNavBar = !showNavBar
-                            setPref("bottom_bar", showNavBar ? "1" : "0")
-                        }
-                    }
-
-                    TextSwitch {
-                        text: loc.chatGrid
-                        description: loc.chatGridDesc
-                        checked: chatGridView
-                        automaticCheck: false
-                        onClicked: {
-                            // KEIN downloadPrefs hier: das gehoert der
-                            // Haupt-Settings-Seite - von dieser Root-Ebene
-                            // aus warf der Zugriff einen stillen
-                            // ReferenceError NACH dem visuellen Umschalten
-                            // und VOR setPref: Grid an, Save nie gesendet
-                            chatGridView = !chatGridView
-                            setPref("chat_grid", chatGridView ? "1" : "0")
                         }
                     }
                 }
@@ -4679,16 +4434,7 @@ ApplicationWindow {
 
                     PageHeader { title: loc.settings }
 
-                    TextSwitch {
-                        text: loc.addressBook
-                        description: loc.addressBookDesc
-                        checked: contactsOptIn
-                        automaticCheck: false
-                        onClicked: {
-                            contactsOptIn = !contactsOptIn
-                            setPref("contactSuggestions", contactsOptIn ? "1" : "0")
-                        }
-                    }
+                    SectionHeader { text: loc.settingsInterface }
 
                     BackgroundItem {
                         width: parent.width
@@ -4702,28 +4448,212 @@ ApplicationWindow {
                         }
                     }
 
-                    BackgroundItem {
-                        width: parent.width
-                        height: Theme.itemSizeSmall
-                        onClicked: pageStack.push(extraSettingsPage)
-                        Label {
-                            x: Theme.horizontalPageMargin
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: loc.moreSettings + " \u203a"
-                            color: highlighted ? Theme.highlightColor : Theme.primaryColor
+                    TextSwitch {
+                        text: loc.chatGrid
+                        description: loc.chatGridDesc
+                        checked: chatGridView
+                        automaticCheck: false
+                        onClicked: {
+                            // KEIN downloadPrefs hier: das gehoert der
+                            // Haupt-Settings-Seite - von dieser Root-Ebene
+                            // aus warf der Zugriff einen stillen
+                            // ReferenceError NACH dem visuellen Umschalten
+                            // und VOR setPref: Grid an, Save nie gesendet
+                            chatGridView = !chatGridView
+                            setPref("chat_grid", chatGridView ? "1" : "0")
                         }
                     }
 
+                    // The grid has its own page: tiles per row, spacing, view selector
                     BackgroundItem {
                         width: parent.width
                         height: Theme.itemSizeSmall
-                        onClicked: pageStack.push(aboutAppPage)
+                        enabled: chatGridView
+                        onClicked: pageStack.push(gridSettingsPage)
                         Label {
                             x: Theme.horizontalPageMargin
                             anchors.verticalCenter: parent.verticalCenter
-                            text: loc.aboutApp + " \u203a"
+                            text: loc.gridSettings + " \u203a"
                             color: highlighted ? Theme.highlightColor : Theme.primaryColor
+                            opacity: parent.enabled ? 1.0 : Theme.opacityLow
                         }
+                    }
+
+                    TextSwitch {
+                        text: loc.bottomBar
+                        description: loc.bottomBarDesc
+                        checked: showNavBar
+                        automaticCheck: false
+                        onClicked: {
+                            showNavBar = !showNavBar
+                            setPref("bottom_bar", showNavBar ? "1" : "0")
+                        }
+                    }
+
+                    ComboBox {
+                        id: navBarBox
+                        width: parent.width
+                        label: loc.navBarSize
+                        description: loc.navBarSizeDesc
+                        property bool synced: false
+                        function syncFromPrefs() {
+                            currentIndex = navBarSize === "small" ? 0
+                                         : (navBarSize === "medium" ? 1 : 2)
+                            synced = true
+                        }
+                        Component.onCompleted: syncFromPrefs()
+                        onCurrentIndexChanged: {
+                            // Erst nach dem Abgleich schreiben - sonst setzt
+                            // schon das Oeffnen der Seite den Wert auf den
+                            // ersten Eintrag der Liste
+                            if (!prefsLoaded || !synced) return
+                            var v = currentIndex === 0 ? "small"
+                                  : (currentIndex === 1 ? "medium" : "large")
+                            if (navBarSize !== v) {
+                                navBarSize = v
+                                setPref("navbar_size", v)
+                            }
+                        }
+                        menu: ContextMenu {
+                            MenuItem { text: loc.navBarSmall }
+                            MenuItem { text: loc.navBarMedium }
+                            MenuItem { text: loc.navBarLarge }
+                        }
+                    }
+
+                    TextSwitch {
+                        text: loc.lineMode
+                        description: loc.lineModeDesc
+                        checked: lineMode
+                        onClicked: {
+                            lineMode = checked
+                            setPref("line_mode", checked ? "1" : "0")
+                        }
+
+                    }
+
+                    TextSwitch {
+                        text: loc.colorEmoji
+                        description: loc.colorEmojiDesc
+                        checked: emojiEnabled
+                        onClicked: {
+                            emojiEnabled = checked
+                            setPref("emoji", checked ? "1" : "0")
+                        }
+                    }
+
+                    ComboBox {
+                        id: orientationBox
+                        width: parent.width
+                        label: loc.orientation
+                        description: loc.orientationDesc
+                        function syncFromPrefs() {
+                            currentIndex = orientationPref === "portrait" ? 1
+                                         : (orientationPref === "landscape" ? 2 : 0)
+                        }
+                        property bool synced: false
+                        Component.onCompleted: { syncFromPrefs(); synced = true }
+                        onCurrentIndexChanged: {
+                            if (!prefsLoaded || !synced) return
+                            var v = currentIndex === 1 ? "portrait"
+                                  : (currentIndex === 2 ? "landscape" : "dynamic")
+                            if (orientationPref !== v) {
+                                orientationPref = v
+                                setPref("orientation", v)
+                            }
+                        }
+                        menu: ContextMenu {
+                            MenuItem { text: loc.orientationDynamic }
+                            MenuItem { text: loc.orientationPortrait }
+                            MenuItem { text: loc.orientationLandscape }
+                        }
+                    }
+
+                    TextSwitch {
+                        text: loc.statusByPerson
+                        description: loc.statusByPersonDesc
+                        checked: statusByPerson
+                        onClicked: {
+                            statusByPerson = checked
+                            setPref("status_by_person", checked ? "1" : "0")
+                        }
+                    }
+
+                    TextSwitch {
+                        text: loc.statusGrouping
+                        description: loc.statusGroupingDesc
+                        checked: statusGrouping
+                        onClicked: {
+                            statusGrouping = checked
+                            setPref("status_grouping", checked ? "1" : "0")
+                        }
+                    }
+
+                    TextField {
+                        id: appNameField
+                        width: parent.width
+                        label: loc.appNameSetting
+                        placeholderText: "BadsApp"
+                        text: appDisplayName
+                        description: loc.appNameSettingDesc
+                        EnterKey.iconSource: "image://theme/icon-m-enter-accept"
+                        EnterKey.onClicked: focus = false
+                        onActiveFocusChanged: {
+                            if (activeFocus || !prefsLoaded) return
+                            var v = text.trim() === "" ? "BadsApp" : text.trim()
+                            if (appDisplayName !== v) {
+                                appDisplayName = v
+                                setPref("app_name", v)
+                            }
+                        }
+                    }
+
+                    // Der Name unter dem Startsymbol steht in der
+                    // Desktop-Datei und wird gelesen, bevor die App laeuft -
+                    // aendern kann ihn nur root. Die Datei ist aber
+                    // %config(noreplace) und %post fasst Name= nicht an,
+                    // deshalb ueberlebt die Aenderung jedes Update.
+                    BackgroundItem {
+                        width: parent.width
+                        height: renameCmdLabel.height + 2*Theme.paddingMedium
+                        onClicked: {
+                            var n = appNameField.text.trim()
+                            if (n === "") n = "WhatsSail"
+                            Clipboard.text = "devel-su sed -i 's/^Name=.*/Name=" + n
+                                             + "/' /usr/share/applications/harbour-badsapp.desktop"
+                            renameHint.text = loc.commandCopied
+                        }
+                        Label {
+                            id: renameCmdLabel
+                            x: Theme.horizontalPageMargin
+                            width: parent.width - 2*x
+                            wrapMode: Text.Wrap
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "\u25b8 " + loc.copyRenameCmd
+                            color: Theme.highlightColor
+                            font.pixelSize: Theme.fontSizeSmall
+                        }
+                    }
+
+
+                    Label {
+                        id: renameHint
+                        x: Theme.horizontalPageMargin
+                        width: parent.width - 2*x
+                        text: ""
+                        visible: text !== ""
+                        wrapMode: Text.Wrap
+                        color: Theme.highlightColor
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                    }
+
+                    Label {
+                        x: Theme.horizontalPageMargin
+                        width: parent.width - 2*x
+                        wrapMode: Text.Wrap
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                        color: Theme.secondaryColor
+                        text: loc.renameIconHint
                     }
 
                     SectionHeader { text: loc.chatInput }
@@ -4739,6 +4669,71 @@ ApplicationWindow {
                             p["send_by_enter"] = checked ? "1" : "0"
                             downloadPrefs = p
                             setPref("send_by_enter", checked ? "1" : "0")
+                        }
+                    }
+
+                    ComboBox {
+                        id: attachBox
+                        width: parent.width
+                        label: loc.attachPicker
+                        description: loc.attachPickerDesc
+                        // Kein Binding auf currentIndex: Silicas ComboBox
+                        // weist ihn intern imperativ zu (s. Auto-Download-
+                        // Boxen) - deshalb synchron setzen, sobald die
+                        // Prefs da sind
+                        function syncFromPrefs() {
+                            currentIndex = attachPicker === "content" ? 1
+                                         : (attachPicker === "file" ? 2 : 0)
+                        }
+                        property bool synced: false
+                        Component.onCompleted: { syncFromPrefs(); synced = true }
+                        onCurrentIndexChanged: {
+                            if (!prefsLoaded || !synced) return
+                            var v = currentIndex === 1 ? "content"
+                                  : (currentIndex === 2 ? "file" : "ask")
+                            if (attachPicker !== v) {
+                                attachPicker = v
+                                setPref("attach_picker", v)
+                            }
+                        }
+                        menu: ContextMenu {
+                            MenuItem { text: loc.attachPickerAsk }
+                            MenuItem { text: loc.attachPickerContent }
+                            MenuItem { text: loc.attachPickerFile }
+                        }
+                    }
+
+                    TextSwitch {
+                        text: loc.forwardStay
+                        description: loc.forwardStayDesc
+                        checked: forwardStay
+                        onClicked: {
+                            forwardStay = checked
+                            setPref("forward_stay", checked ? "1" : "0")
+                        }
+                    }
+
+                    SectionHeader { text: loc.settingsPrivacy }
+
+                    TextSwitch {
+                        text: loc.addressBook
+                        description: loc.addressBookDesc
+                        checked: contactsOptIn
+                        automaticCheck: false
+                        onClicked: {
+                            contactsOptIn = !contactsOptIn
+                            setPref("contactSuggestions", contactsOptIn ? "1" : "0")
+                        }
+                    }
+
+                    TextSwitch {
+                        text: loc.hideOnline
+                        description: loc.hideOnlineDesc
+                        checked: hideOnline
+                        onClicked: {
+                            hideOnline = checked
+                            setPref("hide_online", checked ? "1" : "0")
+                            globalNotice = loc.hideOnlineRestart
                         }
                     }
 
@@ -4954,7 +4949,7 @@ Label {
                         }
                     }
 
-                    SectionHeader { text: loc.autoDownloads }
+                    SectionHeader { text: loc.settingsDataUsage }
 
                     Label {
                         x: Theme.horizontalPageMargin
@@ -5229,6 +5224,18 @@ Label {
                         font.pixelSize: Theme.fontSizeExtraSmall
                         color: Theme.secondaryColor
                         wrapMode: Text.Wrap
+                    }
+
+                    BackgroundItem {
+                        width: parent.width
+                        height: Theme.itemSizeSmall
+                        onClicked: pageStack.push(aboutAppPage)
+                        Label {
+                            x: Theme.horizontalPageMargin
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: loc.aboutApp + " \u203a"
+                            color: highlighted ? Theme.highlightColor : Theme.primaryColor
+                        }
                     }
                 }
             }
