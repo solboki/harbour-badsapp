@@ -6,3 +6,6 @@ backend/wa-backend*
 backend/go.sum
 backend/go.replace.local
 service/target/
+build/
+dist/
+rpmbuild/

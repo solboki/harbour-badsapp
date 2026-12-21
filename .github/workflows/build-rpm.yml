@@ -1,0 +1,105 @@
+# Builds the RPMs (aarch64, armv7hl) on every push and on demand. A vX.Y.Z tag
+# also publishes them in a GitHub Release.
+name: Build RPM
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - name: Install the build tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q rpm gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf
+
+      - name: Check that the tag matches the spec version
+        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          version=$(awk '/^Version:/ {print $2}' rpm/harbour-badsapp.spec)
+          test "v${version}" = "${GITHUB_REF_NAME}"
+
+      - name: Check the translations and the launcher
+        run: |
+          python3 tools/translations.py check | tee check.txt
+          grep -q ' 0 with remarks' check.txt
+          python3 -m py_compile start_backend.py video_helper.py
+          python3 tests/qml_dupprops.py
+
+      - name: Test the backend
+        working-directory: backend
+        run: |
+          go vet .
+          go test ./...
+
+      # The backend is linked statically, so it does not depend on the C
+      # library of the runner. It uses cgo (echo canceller, database).
+      - name: Build the backend
+        working-directory: backend
+        run: |
+          version=$(awk '/^Version:/ {print $2}' ../rpm/harbour-badsapp.spec)
+          mkdir -p ../build
+          flags="-s -w -X main.version=${version} -linkmode external -extldflags '-static'"
+          CGO_ENABLED=1 GOOS=linux GOARCH=arm64 CC=aarch64-linux-gnu-gcc \
+            go build -tags netgo,osusergo -ldflags "$flags" -o ../build/wa-backend-aarch64 .
+          CGO_ENABLED=1 GOOS=linux GOARCH=arm GOARM=7 CC=arm-linux-gnueabihf-gcc \
+            go build -tags netgo,osusergo -ldflags "$flags" -o ../build/wa-backend-armv7hl .
+          file ../build/wa-backend-*
+
+      # The background service is a Rust program without dependencies; it
+      # links only to the C library, and the one of the runner is older
+      # than the one of Sailfish OS 5.
+      - name: Build the background service
+        run: |
+          rustup target add aarch64-unknown-linux-gnu armv7-unknown-linux-gnueabihf
+          export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc
+          export CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER=arm-linux-gnueabihf-gcc
+          cd service
+          cargo build --release --target aarch64-unknown-linux-gnu
+          cargo build --release --target armv7-unknown-linux-gnueabihf
+          file target/*/release/harbour-badsapp-service
+
+      # Outside a tag, the run number goes into the package Release so that
+      # a test build is never mistaken for a published version.
+      - name: Build the RPMs
+        run: |
+          if [ "${GITHUB_REF#refs/tags/v}" = "$GITHUB_REF" ]; then
+            export RELEASE=0.ci${{ github.run_number }}
+          fi
+          ./make-dist.sh \
+            aarch64=build/wa-backend-aarch64:service/target/aarch64-unknown-linux-gnu/release/harbour-badsapp-service \
+            armv7hl=build/wa-backend-armv7hl:service/target/armv7-unknown-linux-gnueabihf/release/harbour-badsapp-service
+          rpm -qpi dist/*.rpm
+          rpm -qplv dist/*.aarch64.rpm
+          rpm -qpR dist/*.aarch64.rpm
+          (cd dist && sha256sum *.rpm > SHA256SUMS)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harbour-badsapp-run${{ github.run_number }}
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Publish the release
+        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "BadsApp $version" --generate-notes
