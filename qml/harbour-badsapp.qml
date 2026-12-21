@@ -530,7 +530,12 @@ ApplicationWindow {
                     Label {
                         x: Theme.horizontalPageMargin
                         width: parent.width - 2 * Theme.horizontalPageMargin
-                        text: loc.aboutDeveloper
+                        // Credits: names and licences, the same in every language
+                        text: "BadsApp \u2014 Boris Solodki (solboki)\n"
+                            + "harbour-whatsapp \u2014 Sebastian Matkovich (smatkovi), MIT\n"
+                            + "whatsmeow \u2014 Tulir Asokan & contributors, MPL-2.0\n"
+                            + "meowcaller \u2014 Rajeh Taher (purpshell), MIT\n"
+                            + "SpeexDSP \u2014 Xiph.Org Foundation, BSD"
                         wrapMode: Text.Wrap
                         horizontalAlignment: Text.AlignHCenter
                         font.pixelSize: Theme.fontSizeSmall
@@ -541,13 +546,13 @@ ApplicationWindow {
                     Button {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: loc.aboutSource
-                        onClicked: Qt.openUrlExternally("https://github.com/smatkovi/harbour-whatsapp")
+                        onClicked: Qt.openUrlExternally("https://github.com/solboki/harbour-badsapp")
                     }
 
                     Button {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: loc.aboutIssues
-                        onClicked: Qt.openUrlExternally("https://github.com/smatkovi/harbour-whatsapp/issues")
+                        onClicked: Qt.openUrlExternally("https://github.com/solboki/harbour-badsapp/issues")
                     }
 
                     SectionHeader {

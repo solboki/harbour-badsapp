@@ -24,8 +24,31 @@ by smatkovi (MIT) and keeps its history. What it adds:
 required by `backend/go.mod`, with one addition: the rotation of outgoing
 video (`badsapp_orientation.go`).
 
-Package name: `harbour-badsapp`. Install a built RPM with
-`devel-su rpm -U harbour-badsapp-*.rpm`.
+## Installation
+
+[![Add to Harpoon](add-to-harpoon.png)](https://github.com/JuhaniLehtimaeki/Harpoon)
+
+With [Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon), scan this code
+(or add `https://github.com/solboki/harbour-badsapp`): Harpoon installs the
+package and follows its updates.
+
+Or download the RPM from the [releases page](https://github.com/solboki/harbour-badsapp/releases)
+and install it with `devel-su rpm -U harbour-badsapp-*.rpm`.
+
+## Credits
+
+- [harbour-whatsapp](https://github.com/smatkovi/harbour-whatsapp) by
+  Sebastian Matkovich (smatkovi), MIT: the application BadsApp is derived
+  from, and most of its code.
+- [whatsmeow](https://github.com/tulir/whatsmeow) by Tulir Asokan and its
+  contributors, MPL-2.0: the WhatsApp protocol library everything rests on.
+- [meowcaller](https://github.com/purpshell/meowcaller) by Rajeh Taher
+  (purpshell), MIT: voice and video calls.
+- [SpeexDSP](https://www.speex.org/) by the Xiph.Org Foundation, BSD: echo
+  cancellation (`backend/speexdsp`).
+- The testers and translators of harbour-whatsapp named on the About page.
+
+BadsApp itself is under the MIT licence (see `LICENSE`).
 
 The rest of this document comes from harbour-whatsapp and still describes
 its build; names and paths there refer to the original project.
