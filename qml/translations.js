@@ -65,7 +65,6 @@ var en = {
     "aboutDeveloper": "Developed by Sebastian Matkovich (smatkovi), Vienna",
     "aboutSource": "Source code on GitHub",
     "aboutIssues": "Report an issue",
-    "aboutDonate": "Support development",
     "aboutDonatePaypal": "Donate via PayPal",
     "aboutDonateLiberapay": "Donate via Liberapay",
     "aboutThanks": "Thanks to the community: rdomschk (German translation and tireless testing), kempertom, tom_i, rob_k, and everyone reporting issues and ideas on OpenRepos. Translations are community-driven - corrections are one-line edits in qml/translations.js.",
@@ -425,7 +424,8 @@ var en = {
     "share": "Share",
     "mediaOnCard": "Store media on the memory card",
     "mediaOnCardDesc": "New pictures, videos and files go to the BadsApp folder of the card. Those already received stay where they are.",
-    "mediaNoCard": "No memory card found"
+    "mediaNoCard": "No memory card found",
+    "aboutDonate": "Support the author of harbour-whatsapp"
 }
 
 var catalogs = {
@@ -446,7 +446,6 @@ var catalogs = {
         "aboutDeveloper": "Entwickelt von Sebastian Matkovich (smatkovi), Wien",
         "aboutSource": "Quellcode auf GitHub",
         "aboutIssues": "Problem melden",
-        "aboutDonate": "Entwicklung unterst\u00fctzen",
         "aboutDonatePaypal": "\u00dcber PayPal spenden",
         "aboutDonateLiberapay": "\u00dcber Liberapay spenden",
         "aboutThanks": "Danke an die Community: rdomschk (deutsche \u00dcbersetzung und unerm\u00fcdliches Testen), kempertom, tom_i, rob_k und alle, die auf OpenRepos Fehler melden und Ideen einbringen. Die \u00dcbersetzungen leben von der Community - Korrekturen sind Einzeiler in qml/translations.js.",
@@ -846,7 +845,8 @@ var catalogs = {
         "share": "Teilen",
         "mediaOnCard": "Medien auf der Speicherkarte ablegen",
         "mediaOnCardDesc": "Neue Bilder, Videos und Dateien kommen in den Ordner BadsApp der Karte. Bereits empfangene bleiben, wo sie sind.",
-        "mediaNoCard": "Keine Speicherkarte gefunden"
+        "mediaNoCard": "Keine Speicherkarte gefunden",
+        "aboutDonate": "Den Autor von harbour-whatsapp unterstützen"
     },
     "fi": {
         "language": "Kieli",
@@ -865,7 +865,6 @@ var catalogs = {
         "aboutDeveloper": "Kehitt\u00e4j\u00e4: Sebastian Matkovich (smatkovi), Wien",
         "aboutSource": "L\u00e4hdekoodi GitHubissa",
         "aboutIssues": "Ilmoita ongelmasta",
-        "aboutDonate": "Tue kehityst\u00e4",
         "aboutDonatePaypal": "Lahjoita PayPalilla",
         "aboutDonateLiberapay": "Lahjoita Liberapaylla",
         "aboutThanks": "Kiitos yhteis\u00f6lle: rdomschk (saksankielinen k\u00e4\u00e4nn\u00f6s ja v\u00e4sym\u00e4t\u00f6n testaus), kempertom, tom_i, rob_k sek\u00e4 kaikille, jotka ilmoittavat ongelmista ja ideoista OpenReposissa. K\u00e4\u00e4nn\u00f6kset ovat yhteis\u00f6n k\u00e4siss\u00e4 - korjaukset ovat yhden rivin muutoksia tiedostossa qml/translations.js.",
@@ -1265,7 +1264,8 @@ var catalogs = {
         "share": "Jaa",
         "mediaOnCard": "Tallenna media muistikortille",
         "mediaOnCardDesc": "Uudet kuvat, videot ja tiedostot menevät kortin BadsApp-kansioon. Jo vastaanotetut pysyvät paikallaan.",
-        "mediaNoCard": "Muistikorttia ei löytynyt"
+        "mediaNoCard": "Muistikorttia ei löytynyt",
+        "aboutDonate": "Tue harbour-whatsapp-sovelluksen tekijää"
     },
     "sv": {
         "language": "Språk",
@@ -1284,7 +1284,6 @@ var catalogs = {
         "aboutDeveloper": "Utvecklad av Sebastian Matkovich (smatkovi), Wien",
         "aboutSource": "K\u00e4llkod p\u00e5 GitHub",
         "aboutIssues": "Rapportera ett problem",
-        "aboutDonate": "St\u00f6d utvecklingen",
         "aboutDonatePaypal": "Donera via PayPal",
         "aboutDonateLiberapay": "Donera via Liberapay",
         "aboutThanks": "Tack till gemenskapen: rdomschk (tysk \u00f6vers\u00e4ttning och outtr\u00f6ttlig testning), kempertom, tom_i, rob_k och alla som rapporterar fel och id\u00e9er p\u00e5 OpenRepos. \u00d6vers\u00e4ttningarna drivs av gemenskapen - r\u00e4ttelser \u00e4r enrads\u00e4ndringar i qml/translations.js.",
@@ -1684,7 +1683,8 @@ var catalogs = {
         "share": "Dela",
         "mediaOnCard": "Spara media på minneskortet",
         "mediaOnCardDesc": "Nya bilder, videor och filer hamnar i kortets BadsApp-mapp. Redan mottagna ligger kvar.",
-        "mediaNoCard": "Inget minneskort hittades"
+        "mediaNoCard": "Inget minneskort hittades",
+        "aboutDonate": "Stöd upphovspersonen bakom harbour-whatsapp"
     },
     "hu": {
         "language": "Nyelv",
@@ -1703,7 +1703,6 @@ var catalogs = {
         "aboutDeveloper": "Fejleszt\u0151: Sebastian Matkovich (smatkovi), B\u00e9cs",
         "aboutSource": "Forr\u00e1sk\u00f3d a GitHubon",
         "aboutIssues": "Hiba bejelent\u00e9se",
-        "aboutDonate": "A fejleszt\u00e9s t\u00e1mogat\u00e1sa",
         "aboutDonatePaypal": "Adom\u00e1nyoz\u00e1s PayPalon",
         "aboutDonateLiberapay": "Adom\u00e1nyoz\u00e1s Liberapayen",
         "aboutThanks": "K\u00f6sz\u00f6net a k\u00f6z\u00f6ss\u00e9gnek: rdomschk (n\u00e9met ford\u00edt\u00e1s \u00e9s f\u00e1radhatatlan tesztel\u00e9s), kempertom, tom_i, rob_k, \u00e9s mindenkinek, aki hib\u00e1kat \u00e9s \u00f6tleteket jelez az OpenReposon. A ford\u00edt\u00e1sok a k\u00f6z\u00f6ss\u00e9gt\u0151l f\u00fcggnek - a jav\u00edt\u00e1sok egysoros m\u00f3dos\u00edt\u00e1sok a qml/translations.js f\u00e1jlban.",
@@ -2103,7 +2102,8 @@ var catalogs = {
         "share": "Megosztás",
         "mediaOnCard": "Média tárolása a memóriakártyán",
         "mediaOnCardDesc": "Az új képek, videók és fájlok a kártya BadsApp mappájába kerülnek. A már fogadottak a helyükön maradnak.",
-        "mediaNoCard": "Nem található memóriakártya"
+        "mediaNoCard": "Nem található memóriakártya",
+        "aboutDonate": "A harbour-whatsapp szerzőjének támogatása"
     },
     "ru": {
         "language": "Язык",
@@ -2122,7 +2122,6 @@ var catalogs = {
         "aboutDeveloper": "\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a: Sebastian Matkovich (smatkovi), \u0412\u0435\u043d\u0430",
         "aboutSource": "\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 \u043a\u043e\u0434 \u043d\u0430 GitHub",
         "aboutIssues": "\u0421\u043e\u043e\u0431\u0449\u0438\u0442\u044c \u043e \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0435",
-        "aboutDonate": "\u041f\u043e\u0434\u0434\u0435\u0440\u0436\u0430\u0442\u044c \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0443",
         "aboutDonatePaypal": "\u041f\u043e\u0436\u0435\u0440\u0442\u0432\u043e\u0432\u0430\u0442\u044c \u0447\u0435\u0440\u0435\u0437 PayPal",
         "aboutDonateLiberapay": "\u041f\u043e\u0436\u0435\u0440\u0442\u0432\u043e\u0432\u0430\u0442\u044c \u0447\u0435\u0440\u0435\u0437 Liberapay",
         "aboutThanks": "\u0421\u043f\u0430\u0441\u0438\u0431\u043e \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0443: rdomschk (\u043d\u0435\u043c\u0435\u0446\u043a\u0438\u0439 \u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u0438 \u043d\u0435\u0443\u0442\u043e\u043c\u0438\u043c\u043e\u0435 \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435), kempertom, tom_i, rob_k \u0438 \u0432\u0441\u0435\u043c, \u043a\u0442\u043e \u0441\u043e\u043e\u0431\u0449\u0430\u0435\u0442 \u043e\u0431 \u043e\u0448\u0438\u0431\u043a\u0430\u0445 \u0438 \u0438\u0434\u0435\u044f\u0445 \u043d\u0430 OpenRepos. \u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0442\u0441\u044f \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u043e\u043c - \u0438\u0441\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f \u044d\u0442\u043e \u043e\u0434\u043d\u043e\u0441\u0442\u0440\u043e\u0447\u043d\u044b\u0435 \u043f\u0440\u0430\u0432\u043a\u0438 \u0432 qml/translations.js.",
@@ -2522,7 +2521,8 @@ var catalogs = {
         "share": "Поделиться",
         "mediaOnCard": "Хранить медиа на карте памяти",
         "mediaOnCardDesc": "Новые фото, видео и файлы сохраняются в папку BadsApp на карте. Уже полученные остаются на месте.",
-        "mediaNoCard": "Карта памяти не найдена"
+        "mediaNoCard": "Карта памяти не найдена",
+        "aboutDonate": "Поддержать автора harbour-whatsapp"
     },
     "fr": {
         "accounts": "Comptes",
@@ -2581,7 +2581,6 @@ var catalogs = {
         "aboutDeveloper": "D\u00e9velopp\u00e9 par Sebastian Matkovich (smatkovi), Vienne",
         "aboutSource": "Code source sur GitHub",
         "aboutIssues": "Signaler un probl\u00e8me",
-        "aboutDonate": "Soutenir le d\u00e9veloppement",
         "aboutDonatePaypal": "Faire un don via PayPal",
         "aboutDonateLiberapay": "Faire un don via Liberapay",
         "aboutThanks": "Merci \u00e0 la communaut\u00e9 : rdomschk (traduction allemande et tests infatigables), kempertom, tom_i, rob_k, et \u00e0 tous ceux qui signalent des probl\u00e8mes et des id\u00e9es sur OpenRepos. Les traductions sont communautaires - les corrections sont des modifications d'une ligne dans qml/translations.js.",
@@ -2941,7 +2940,8 @@ var catalogs = {
         "share": "Partager",
         "mediaOnCard": "Stocker les médias sur la carte mémoire",
         "mediaOnCardDesc": "Les nouvelles images, vidéos et fichiers vont dans le dossier BadsApp de la carte. Ceux déjà reçus restent où ils sont.",
-        "mediaNoCard": "Aucune carte mémoire trouvée"
+        "mediaNoCard": "Aucune carte mémoire trouvée",
+        "aboutDonate": "Soutenir l'auteur de harbour-whatsapp"
     },
     "la": {
         "language": "Lingua",
@@ -2960,7 +2960,6 @@ var catalogs = {
         "aboutDeveloper": "A Sebastiano Matkovich (smatkovi) Vindobonae confectum",
         "aboutSource": "Codex fontanus apud GitHub",
         "aboutIssues": "Vitium nuntiare",
-        "aboutDonate": "Progressionem sustinere",
         "aboutDonatePaypal": "Per PayPal donare",
         "aboutDonateLiberapay": "Per Liberapay donare",
         "aboutThanks": "Gratias communitati: rdomschk (translatio Germanica atque probatio indefessa), kempertom, tom_i, rob_k, omnibusque qui vitia et consilia apud OpenRepos nuntiant. Translationes a communitate curantur - correctiones sunt mutationes unius versus in qml/translations.js.",
@@ -3360,7 +3359,8 @@ var catalogs = {
         "share": "Communicare",
         "mediaOnCard": "Media in charta memoriae servare",
         "mediaOnCardDesc": "Novae imagines, pelliculae et fasciculi in capsam BadsApp chartae eunt. Iam accepta manent ubi sunt.",
-        "mediaNoCard": "Charta memoriae non inventa"
+        "mediaNoCard": "Charta memoriae non inventa",
+        "aboutDonate": "Auctorem harbour-whatsapp adiuva"
     },
     "es": {
         "language": "Idioma",
@@ -3378,7 +3378,6 @@ var catalogs = {
         "aboutDeveloper": "Desarrollado por Sebastian Matkovich (smatkovi), Viena",
         "aboutSource": "C\u00f3digo fuente en GitHub",
         "aboutIssues": "Informar de un problema",
-        "aboutDonate": "Apoyar el desarrollo",
         "aboutDonatePaypal": "Donar por PayPal",
         "aboutDonateLiberapay": "Donar por Liberapay",
         "aboutThanks": "Gracias a la comunidad: rdomschk (traducci\u00f3n alemana y pruebas incansables), kempertom, tom_i, rob_k y a todos los que informan de problemas e ideas en OpenRepos. Las traducciones dependen de la comunidad: las correcciones son cambios de una l\u00ednea en qml/translations.js.",
@@ -3779,7 +3778,8 @@ var catalogs = {
         "share": "Compartir",
         "mediaOnCard": "Guardar los archivos en la tarjeta de memoria",
         "mediaOnCardDesc": "Las nuevas imágenes, vídeos y archivos van a la carpeta BadsApp de la tarjeta. Los ya recibidos se quedan donde están.",
-        "mediaNoCard": "No se ha encontrado ninguna tarjeta de memoria"
+        "mediaNoCard": "No se ha encontrado ninguna tarjeta de memoria",
+        "aboutDonate": "Apoyar al autor de harbour-whatsapp"
     },
     "it": {
         "language": "Lingua",
@@ -3797,7 +3797,6 @@ var catalogs = {
         "aboutDeveloper": "Sviluppato da Sebastian Matkovich (smatkovi), Vienna",
         "aboutSource": "Codice sorgente su GitHub",
         "aboutIssues": "Segnala un problema",
-        "aboutDonate": "Sostieni lo sviluppo",
         "aboutDonatePaypal": "Dona con PayPal",
         "aboutDonateLiberapay": "Dona con Liberapay",
         "aboutThanks": "Grazie alla comunit\u00e0: rdomschk (traduzione tedesca e test instancabili), kempertom, tom_i, rob_k e a tutti coloro che segnalano problemi e idee su OpenRepos. Le traduzioni sono a cura della comunit\u00e0: le correzioni sono modifiche di una riga in qml/translations.js.",
@@ -4198,7 +4197,8 @@ var catalogs = {
         "share": "Condividi",
         "mediaOnCard": "Salva i media sulla scheda di memoria",
         "mediaOnCardDesc": "Nuove immagini, video e file vanno nella cartella BadsApp della scheda. Quelli già ricevuti restano dove sono.",
-        "mediaNoCard": "Nessuna scheda di memoria trovata"
+        "mediaNoCard": "Nessuna scheda di memoria trovata",
+        "aboutDonate": "Sostieni l'autore di harbour-whatsapp"
     },
     "pt": {
         "language": "Idioma",
@@ -4216,7 +4216,6 @@ var catalogs = {
         "aboutDeveloper": "Desenvolvido por Sebastian Matkovich (smatkovi), Viena",
         "aboutSource": "C\u00f3digo-fonte no GitHub",
         "aboutIssues": "Comunicar um problema",
-        "aboutDonate": "Apoiar o desenvolvimento",
         "aboutDonatePaypal": "Doar via PayPal",
         "aboutDonateLiberapay": "Doar via Liberapay",
         "aboutThanks": "Obrigado \u00e0 comunidade: rdomschk (tradu\u00e7\u00e3o alem\u00e3 e testes incans\u00e1veis), kempertom, tom_i, rob_k e a todos que comunicam problemas e ideias no OpenRepos. As tradu\u00e7\u00f5es dependem da comunidade - as corre\u00e7\u00f5es s\u00e3o altera\u00e7\u00f5es de uma linha em qml/translations.js.",
@@ -4617,7 +4616,8 @@ var catalogs = {
         "share": "Partilhar",
         "mediaOnCard": "Guardar multimédia no cartão de memória",
         "mediaOnCardDesc": "As novas imagens, vídeos e ficheiros vão para a pasta BadsApp do cartão. Os já recebidos ficam onde estão.",
-        "mediaNoCard": "Nenhum cartão de memória encontrado"
+        "mediaNoCard": "Nenhum cartão de memória encontrado",
+        "aboutDonate": "Apoiar o autor do harbour-whatsapp"
     },
     "nl": {
         "language": "Taal",
@@ -4635,7 +4635,6 @@ var catalogs = {
         "aboutDeveloper": "Ontwikkeld door Sebastian Matkovich (smatkovi), Wenen",
         "aboutSource": "Broncode op GitHub",
         "aboutIssues": "Een probleem melden",
-        "aboutDonate": "Ondersteun de ontwikkeling",
         "aboutDonatePaypal": "Doneer via PayPal",
         "aboutDonateLiberapay": "Doneer via Liberapay",
         "aboutThanks": "Dank aan de gemeenschap: rdomschk (Duitse vertaling en onvermoeibaar testen), kempertom, tom_i, rob_k en iedereen die problemen en idee\u00ebn meldt op OpenRepos. De vertalingen zijn gemeenschapswerk - correcties zijn wijzigingen van \u00e9\u00e9n regel in qml/translations.js.",
@@ -5036,7 +5035,8 @@ var catalogs = {
         "share": "Delen",
         "mediaOnCard": "Media op de geheugenkaart opslaan",
         "mediaOnCardDesc": "Nieuwe foto's, video's en bestanden gaan naar de map BadsApp op de kaart. Wat al ontvangen is, blijft staan.",
-        "mediaNoCard": "Geen geheugenkaart gevonden"
+        "mediaNoCard": "Geen geheugenkaart gevonden",
+        "aboutDonate": "Steun de auteur van harbour-whatsapp"
     },
     "pl": {
         "language": "Język",
@@ -5054,7 +5054,6 @@ var catalogs = {
         "aboutDeveloper": "Autor: Sebastian Matkovich (smatkovi), Wiede\u0144",
         "aboutSource": "Kod \u017ar\u00f3d\u0142owy na GitHubie",
         "aboutIssues": "Zg\u0142o\u015b problem",
-        "aboutDonate": "Wesprzyj rozw\u00f3j",
         "aboutDonatePaypal": "Wp\u0142a\u0107 przez PayPal",
         "aboutDonateLiberapay": "Wp\u0142a\u0107 przez Liberapay",
         "aboutThanks": "Podzi\u0119kowania dla spo\u0142eczno\u015bci: rdomschk (niemieckie t\u0142umaczenie i niestrudzone testy), kempertom, tom_i, rob_k oraz wszyscy zg\u0142aszaj\u0105cy b\u0142\u0119dy i pomys\u0142y na OpenRepos. T\u0142umaczenia tworzy spo\u0142eczno\u015b\u0107 - poprawki to jednolinijkowe zmiany w qml/translations.js.",
@@ -5455,7 +5454,8 @@ var catalogs = {
         "share": "Udostępnij",
         "mediaOnCard": "Zapisuj multimedia na karcie pamięci",
         "mediaOnCardDesc": "Nowe zdjęcia, filmy i pliki trafiają do folderu BadsApp na karcie. Już odebrane zostają na miejscu.",
-        "mediaNoCard": "Nie znaleziono karty pamięci"
+        "mediaNoCard": "Nie znaleziono karty pamięci",
+        "aboutDonate": "Wesprzyj autora harbour-whatsapp"
     },
     "tr": {
         "language": "Dil",
@@ -5473,7 +5473,6 @@ var catalogs = {
         "aboutDeveloper": "Geli\u015ftirici: Sebastian Matkovich (smatkovi), Viyana",
         "aboutSource": "GitHub'da kaynak kodu",
         "aboutIssues": "Sorun bildir",
-        "aboutDonate": "Geli\u015ftirmeyi destekle",
         "aboutDonatePaypal": "PayPal ile ba\u011f\u0131\u015f yap",
         "aboutDonateLiberapay": "Liberapay ile ba\u011f\u0131\u015f yap",
         "aboutThanks": "Toplulu\u011fa te\u015fekk\u00fcrler: rdomschk (Almanca \u00e7eviri ve yorulmak bilmez testler), kempertom, tom_i, rob_k ve OpenRepos'ta sorun ve fikir bildiren herkese. \u00c7eviriler topluluk taraf\u0131ndan y\u00fcr\u00fct\u00fcl\u00fcr - d\u00fczeltmeler qml/translations.js dosyas\u0131nda tek sat\u0131rl\u0131k de\u011fi\u015fikliklerdir.",
@@ -5874,7 +5873,8 @@ var catalogs = {
         "share": "Paylaş",
         "mediaOnCard": "Medyayı hafıza kartında sakla",
         "mediaOnCardDesc": "Yeni resimler, videolar ve dosyalar kartın BadsApp klasörüne gider. Daha önce alınanlar yerinde kalır.",
-        "mediaNoCard": "Hafıza kartı bulunamadı"
+        "mediaNoCard": "Hafıza kartı bulunamadı",
+        "aboutDonate": "harbour-whatsapp yazarını destekle"
     },
     "da": {
         "language": "Sprog",
@@ -5892,7 +5892,6 @@ var catalogs = {
         "aboutDeveloper": "Udviklet af Sebastian Matkovich (smatkovi), Wien",
         "aboutSource": "Kildekode p\u00e5 GitHub",
         "aboutIssues": "Rapport\u00e9r et problem",
-        "aboutDonate": "St\u00f8t udviklingen",
         "aboutDonatePaypal": "Don\u00e9r via PayPal",
         "aboutDonateLiberapay": "Don\u00e9r via Liberapay",
         "aboutThanks": "Tak til f\u00e6llesskabet: rdomschk (tysk overs\u00e6ttelse og utr\u00e6ttelig testning), kempertom, tom_i, rob_k og alle, der rapporterer fejl og id\u00e9er p\u00e5 OpenRepos. Overs\u00e6ttelserne drives af f\u00e6llesskabet - rettelser er \u00e6ndringer p\u00e5 \u00e9n linje i qml/translations.js.",
@@ -6293,7 +6292,8 @@ var catalogs = {
         "share": "Del",
         "mediaOnCard": "Gem medier på hukommelseskortet",
         "mediaOnCardDesc": "Nye billeder, videoer og filer lægges i kortets BadsApp-mappe. Allerede modtagne bliver, hvor de er.",
-        "mediaNoCard": "Intet hukommelseskort fundet"
+        "mediaNoCard": "Intet hukommelseskort fundet",
+        "aboutDonate": "Støt forfatteren af harbour-whatsapp"
     },
     "nb": {
         "language": "Språk",
@@ -6311,7 +6311,6 @@ var catalogs = {
         "aboutDeveloper": "Utviklet av Sebastian Matkovich (smatkovi), Wien",
         "aboutSource": "Kildekode p\u00e5 GitHub",
         "aboutIssues": "Rapporter et problem",
-        "aboutDonate": "St\u00f8tt utviklingen",
         "aboutDonatePaypal": "Doner via PayPal",
         "aboutDonateLiberapay": "Doner via Liberapay",
         "aboutThanks": "Takk til fellesskapet: rdomschk (tysk oversettelse og utrettelig testing), kempertom, tom_i, rob_k og alle som melder inn feil og ideer p\u00e5 OpenRepos. Oversettelsene drives av fellesskapet - rettelser er \u00e9nlinjes endringer i qml/translations.js.",
@@ -6712,7 +6711,8 @@ var catalogs = {
         "share": "Del",
         "mediaOnCard": "Lagre medier på minnekortet",
         "mediaOnCardDesc": "Nye bilder, videoer og filer legges i BadsApp-mappen på kortet. Allerede mottatte blir der de er.",
-        "mediaNoCard": "Fant ikke noe minnekort"
+        "mediaNoCard": "Fant ikke noe minnekort",
+        "aboutDonate": "Støtt forfatteren av harbour-whatsapp"
     },
     "cs": {
         "language": "Jazyk",
@@ -6730,7 +6730,6 @@ var catalogs = {
         "aboutDeveloper": "Vyvinul Sebastian Matkovich (smatkovi), V\u00edde\u0148",
         "aboutSource": "Zdrojov\u00fd k\u00f3d na GitHubu",
         "aboutIssues": "Nahl\u00e1sit probl\u00e9m",
-        "aboutDonate": "Podpo\u0159it v\u00fdvoj",
         "aboutDonatePaypal": "P\u0159isp\u011bt p\u0159es PayPal",
         "aboutDonateLiberapay": "P\u0159isp\u011bt p\u0159es Liberapay",
         "aboutThanks": "D\u00edky komunit\u011b: rdomschk (n\u011bmeck\u00fd p\u0159eklad a ne\u00fanavn\u00e9 testov\u00e1n\u00ed), kempertom, tom_i, rob_k a v\u0161em, kdo hl\u00e1s\u00ed chyby a n\u00e1pady na OpenRepos. P\u0159eklady jsou v rukou komunity - opravy jsou jedno\u0159\u00e1dkov\u00e9 \u00fapravy v qml/translations.js.",
@@ -7131,7 +7130,8 @@ var catalogs = {
         "share": "Sdílet",
         "mediaOnCard": "Ukládat média na paměťovou kartu",
         "mediaOnCardDesc": "Nové obrázky, videa a soubory se ukládají do složky BadsApp na kartě. Již přijaté zůstávají na místě.",
-        "mediaNoCard": "Paměťová karta nenalezena"
+        "mediaNoCard": "Paměťová karta nenalezena",
+        "aboutDonate": "Podpořit autora harbour-whatsapp"
     },
     "el": {
         "language": "Γλώσσα",
@@ -7149,7 +7149,6 @@ var catalogs = {
         "aboutDeveloper": "\u0391\u03bd\u03ac\u03c0\u03c4\u03c5\u03be\u03b7: Sebastian Matkovich (smatkovi), \u0392\u03b9\u03ad\u03bd\u03bd\u03b7",
         "aboutSource": "\u03a0\u03b7\u03b3\u03b1\u03af\u03bf\u03c2 \u03ba\u03ce\u03b4\u03b9\u03ba\u03b1\u03c2 \u03c3\u03c4\u03bf GitHub",
         "aboutIssues": "\u0391\u03bd\u03b1\u03c6\u03bf\u03c1\u03ac \u03c0\u03c1\u03bf\u03b2\u03bb\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2",
-        "aboutDonate": "\u03a5\u03c0\u03bf\u03c3\u03c4\u03b7\u03c1\u03af\u03be\u03c4\u03b5 \u03c4\u03b7\u03bd \u03b1\u03bd\u03ac\u03c0\u03c4\u03c5\u03be\u03b7",
         "aboutDonatePaypal": "\u0394\u03c9\u03c1\u03b5\u03ac \u03bc\u03ad\u03c3\u03c9 PayPal",
         "aboutDonateLiberapay": "\u0394\u03c9\u03c1\u03b5\u03ac \u03bc\u03ad\u03c3\u03c9 Liberapay",
         "aboutThanks": "\u0395\u03c5\u03c7\u03b1\u03c1\u03b9\u03c3\u03c4\u03af\u03b5\u03c2 \u03c3\u03c4\u03b7\u03bd \u03ba\u03bf\u03b9\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1: rdomschk (\u03b3\u03b5\u03c1\u03bc\u03b1\u03bd\u03b9\u03ba\u03ae \u03bc\u03b5\u03c4\u03ac\u03c6\u03c1\u03b1\u03c3\u03b7 \u03ba\u03b1\u03b9 \u03b1\u03ba\u03bf\u03cd\u03c1\u03b1\u03c3\u03c4\u03b5\u03c2 \u03b4\u03bf\u03ba\u03b9\u03bc\u03ad\u03c2), kempertom, tom_i, rob_k \u03ba\u03b1\u03b9 \u03c3\u03b5 \u03cc\u03bb\u03bf\u03c5\u03c2 \u03cc\u03c3\u03bf\u03b9 \u03b1\u03bd\u03b1\u03c6\u03ad\u03c1\u03bf\u03c5\u03bd \u03c0\u03c1\u03bf\u03b2\u03bb\u03ae\u03bc\u03b1\u03c4\u03b1 \u03ba\u03b1\u03b9 \u03b9\u03b4\u03ad\u03b5\u03c2 \u03c3\u03c4\u03bf OpenRepos. \u039f\u03b9 \u03bc\u03b5\u03c4\u03b1\u03c6\u03c1\u03ac\u03c3\u03b5\u03b9\u03c2 \u03c3\u03c4\u03b7\u03c1\u03af\u03b6\u03bf\u03bd\u03c4\u03b1\u03b9 \u03c3\u03c4\u03b7\u03bd \u03ba\u03bf\u03b9\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1 - \u03bf\u03b9 \u03b4\u03b9\u03bf\u03c1\u03b8\u03ce\u03c3\u03b5\u03b9\u03c2 \u03b5\u03af\u03bd\u03b1\u03b9 \u03b1\u03bb\u03bb\u03b1\u03b3\u03ad\u03c2 \u03bc\u03af\u03b1\u03c2 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ae\u03c2 \u03c3\u03c4\u03bf qml/translations.js.",
@@ -7550,7 +7549,8 @@ var catalogs = {
         "share": "Κοινοποίηση",
         "mediaOnCard": "Αποθήκευση πολυμέσων στην κάρτα μνήμης",
         "mediaOnCardDesc": "Οι νέες εικόνες, τα βίντεο και τα αρχεία πηγαίνουν στον φάκελο BadsApp της κάρτας. Όσα έχουν ήδη ληφθεί μένουν εκεί που είναι.",
-        "mediaNoCard": "Δεν βρέθηκε κάρτα μνήμης"
+        "mediaNoCard": "Δεν βρέθηκε κάρτα μνήμης",
+        "aboutDonate": "Υποστηρίξτε τον δημιουργό του harbour-whatsapp"
     },
     "et": {
         "language": "Keel",
@@ -7568,7 +7568,6 @@ var catalogs = {
         "aboutDeveloper": "Arendaja: Sebastian Matkovich (smatkovi), Viin",
         "aboutSource": "L\u00e4htekood GitHubis",
         "aboutIssues": "Teata probleemist",
-        "aboutDonate": "Toeta arendust",
         "aboutDonatePaypal": "Anneta PayPali kaudu",
         "aboutDonateLiberapay": "Anneta Liberapay kaudu",
         "aboutThanks": "T\u00e4nud kogukonnale: rdomschk (saksakeelne t\u00f5lge ja v\u00e4simatu testimine), kempertom, tom_i, rob_k ning k\u00f5igile, kes teatavad vigadest ja ideedest OpenReposis. T\u00f5lked on kogukonna kanda - parandused on \u00fcherealised muudatused failis qml/translations.js.",
@@ -7969,7 +7968,8 @@ var catalogs = {
         "share": "Jaga",
         "mediaOnCard": "Salvesta meedia mälukaardile",
         "mediaOnCardDesc": "Uued pildid, videod ja failid lähevad kaardi BadsApp-kausta. Juba saadud jäävad oma kohale.",
-        "mediaNoCard": "Mälukaarti ei leitud"
+        "mediaNoCard": "Mälukaarti ei leitud",
+        "aboutDonate": "Toeta harbour-whatsapp autorit"
     },
     "lv": {
         "language": "Valoda",
@@ -7987,7 +7987,6 @@ var catalogs = {
         "aboutDeveloper": "Izstr\u0101d\u0101t\u0101js: Sebastian Matkovich (smatkovi), V\u012bne",
         "aboutSource": "Pirmkods GitHub",
         "aboutIssues": "Zi\u0146ot par probl\u0113mu",
-        "aboutDonate": "Atbalst\u012bt izstr\u0101di",
         "aboutDonatePaypal": "Ziedot ar PayPal",
         "aboutDonateLiberapay": "Ziedot ar Liberapay",
         "aboutThanks": "Paldies kopienai: rdomschk (tulkojums v\u0101cu valod\u0101 un nenogursto\u0161a test\u0113\u0161ana), kempertom, tom_i, rob_k un visiem, kas zi\u0146o par k\u013c\u016bd\u0101m un idej\u0101m OpenRepos. Tulkojumus uztur kopiena - labojumi ir vienas rindi\u0146as izmai\u0146as fail\u0101 qml/translations.js.",
@@ -8388,7 +8387,8 @@ var catalogs = {
         "share": "Kopīgot",
         "mediaOnCard": "Glabāt multividi atmiņas kartē",
         "mediaOnCardDesc": "Jauni attēli, video un faili nonāk kartes mapē BadsApp. Jau saņemtie paliek savā vietā.",
-        "mediaNoCard": "Atmiņas karte nav atrasta"
+        "mediaNoCard": "Atmiņas karte nav atrasta",
+        "aboutDonate": "Atbalstīt harbour-whatsapp autoru"
     },
     "lt": {
         "language": "Kalba",
@@ -8406,7 +8406,6 @@ var catalogs = {
         "aboutDeveloper": "K\u016br\u0117jas: Sebastian Matkovich (smatkovi), Viena",
         "aboutSource": "Pirminis kodas GitHub",
         "aboutIssues": "Prane\u0161ti apie problem\u0105",
-        "aboutDonate": "Paremti k\u016brim\u0105",
         "aboutDonatePaypal": "Paaukoti per PayPal",
         "aboutDonateLiberapay": "Paaukoti per Liberapay",
         "aboutThanks": "A\u010di\u016b bendruomenei: rdomschk (vertimas \u012f vokie\u010di\u0173 kalb\u0105 ir nenuilstamas testavimas), kempertom, tom_i, rob_k ir visiems, prane\u0161antiems apie klaidas ir id\u0117jas OpenRepos. Vertimais r\u016bpinasi bendruomen\u0117 - pataisymai yra vienos eilut\u0117s pakeitimai faile qml/translations.js.",
@@ -8807,7 +8806,8 @@ var catalogs = {
         "share": "Bendrinti",
         "mediaOnCard": "Laikyti mediją atminties kortelėje",
         "mediaOnCardDesc": "Nauji paveikslėliai, vaizdo įrašai ir failai keliauja į kortelės aplanką BadsApp. Jau gauti lieka savo vietoje.",
-        "mediaNoCard": "Atminties kortelė nerasta"
+        "mediaNoCard": "Atminties kortelė nerasta",
+        "aboutDonate": "Paremti harbour-whatsapp autorių"
     },
     "sl": {
         "language": "Jezik",
@@ -8825,7 +8825,6 @@ var catalogs = {
         "aboutDeveloper": "Razvil Sebastian Matkovich (smatkovi), Dunaj",
         "aboutSource": "Izvorna koda na GitHubu",
         "aboutIssues": "Prijavi te\u017eavo",
-        "aboutDonate": "Podpri razvoj",
         "aboutDonatePaypal": "Doniraj prek PayPala",
         "aboutDonateLiberapay": "Doniraj prek Liberapaya",
         "aboutThanks": "Hvala skupnosti: rdomschk (nem\u0161ki prevod in neutrudno testiranje), kempertom, tom_i, rob_k in vsem, ki prijavljajo napake in ideje na OpenRepos. Prevode ureja skupnost - popravki so enovrsti\u010dne spremembe v qml/translations.js.",
@@ -9226,7 +9225,8 @@ var catalogs = {
         "share": "Deli",
         "mediaOnCard": "Shranjuj predstavnost na pomnilniško kartico",
         "mediaOnCardDesc": "Nove slike, videi in datoteke gredo v mapo BadsApp na kartici. Že prejete ostanejo, kjer so.",
-        "mediaNoCard": "Pomnilniške kartice ni mogoče najti"
+        "mediaNoCard": "Pomnilniške kartice ni mogoče najti",
+        "aboutDonate": "Podpri avtorja harbour-whatsapp"
     },
     "zh": {
         "language": "语言",
@@ -9244,7 +9244,6 @@ var catalogs = {
         "aboutDeveloper": "\u5f00\u53d1\u8005:Sebastian Matkovich(smatkovi),\u7ef4\u4e5f\u7eb3",
         "aboutSource": "GitHub \u4e0a\u7684\u6e90\u4ee3\u7801",
         "aboutIssues": "\u62a5\u544a\u95ee\u9898",
-        "aboutDonate": "\u652f\u6301\u5f00\u53d1",
         "aboutDonatePaypal": "\u901a\u8fc7 PayPal \u6350\u8d60",
         "aboutDonateLiberapay": "\u901a\u8fc7 Liberapay \u6350\u8d60",
         "aboutThanks": "\u611f\u8c22\u793e\u533a:rdomschk(\u5fb7\u8bed\u7ffb\u8bd1\u4e0e\u4e0d\u61c8\u6d4b\u8bd5)\u3001kempertom\u3001tom_i\u3001rob_k,\u4ee5\u53ca\u6240\u6709\u5728 OpenRepos \u4e0a\u62a5\u544a\u95ee\u9898\u548c\u5efa\u8bae\u7684\u670b\u53cb\u3002\u7ffb\u8bd1\u7531\u793e\u533a\u7ef4\u62a4 - \u4fee\u6b63\u53ea\u9700\u5728 qml/translations.js \u4e2d\u6539\u4e00\u884c\u3002",
@@ -9645,7 +9644,8 @@ var catalogs = {
         "share": "分享",
         "mediaOnCard": "将媒体存储到存储卡",
         "mediaOnCardDesc": "新的图片、视频和文件将保存到存储卡的 BadsApp 文件夹。已接收的保持原位。",
-        "mediaNoCard": "未找到存储卡"
+        "mediaNoCard": "未找到存储卡",
+        "aboutDonate": "支持 harbour-whatsapp 的作者"
     },
     "ar": {
         "accounts": "الحسابات",
@@ -9704,7 +9704,6 @@ var catalogs = {
         "aboutDeveloper": "طوّره Sebastian Matkovich (smatkovi)، فيينا",
         "aboutSource": "الشيفرة المصدرية على GitHub",
         "aboutIssues": "الإبلاغ عن مشكلة",
-        "aboutDonate": "دعم التطوير",
         "aboutDonatePaypal": "التبرع عبر PayPal",
         "aboutDonateLiberapay": "التبرع عبر Liberapay",
         "aboutThanks": "شكراً للمجتمع: rdomschk (الترجمة الألمانية واختبار لا يكل)، kempertom، tom_i، rob_k، وكل من يبلّغ عن المشكلات ويقترح الأفكار على OpenRepos. الترجمات يقودها المجتمع - التصحيحات تعديلات من سطر واحد في qml/translations.js.",
@@ -10064,7 +10063,8 @@ var catalogs = {
         "share": "مشاركة",
         "mediaOnCard": "تخزين الوسائط على بطاقة الذاكرة",
         "mediaOnCardDesc": "الصور ومقاطع الفيديو والملفات الجديدة تُحفظ في مجلد BadsApp على البطاقة. ما تم استلامه سابقًا يبقى في مكانه.",
-        "mediaNoCard": "لم يتم العثور على بطاقة ذاكرة"
+        "mediaNoCard": "لم يتم العثور على بطاقة ذاكرة",
+        "aboutDonate": "ادعم مؤلف harbour-whatsapp"
     },
     "bg": {
         "accounts": "Профили",
@@ -10123,7 +10123,6 @@ var catalogs = {
         "aboutDeveloper": "Разработено от Sebastian Matkovich (smatkovi), Виена",
         "aboutSource": "Изходен код в GitHub",
         "aboutIssues": "Съобщаване за проблем",
-        "aboutDonate": "Подкрепа на разработката",
         "aboutDonatePaypal": "Дарение чрез PayPal",
         "aboutDonateLiberapay": "Дарение чрез Liberapay",
         "aboutThanks": "Благодарности на общността: rdomschk (немски превод и неуморно тестване), kempertom, tom_i, rob_k и всички, които съобщават за проблеми и идеи в OpenRepos. Преводите се правят от общността - поправките са редакции на един ред в qml/translations.js.",
@@ -10483,7 +10482,8 @@ var catalogs = {
         "share": "Споделяне",
         "mediaOnCard": "Съхраняване на медия на картата с памет",
         "mediaOnCardDesc": "Новите снимки, видеа и файлове отиват в папката BadsApp на картата. Вече получените остават на мястото си.",
-        "mediaNoCard": "Не е намерена карта с памет"
+        "mediaNoCard": "Не е намерена карта с памет",
+        "aboutDonate": "Подкрепете автора на harbour-whatsapp"
     },
     "bn": {
         "accounts": "অ্যাকাউন্ট",
@@ -10542,7 +10542,6 @@ var catalogs = {
         "aboutDeveloper": "ডেভেলপার: Sebastian Matkovich (smatkovi), ভিয়েনা",
         "aboutSource": "GitHub-এ সোর্স কোড",
         "aboutIssues": "সমস্যা জানান",
-        "aboutDonate": "উন্নয়নে সহায়তা করুন",
         "aboutDonatePaypal": "PayPal-এ দান করুন",
         "aboutDonateLiberapay": "Liberapay-এ দান করুন",
         "aboutThanks": "কমিউনিটিকে ধন্যবাদ: rdomschk (জার্মান অনুবাদ ও অক্লান্ত পরীক্ষা), kempertom, tom_i, rob_k এবং OpenRepos-এ সমস্যা ও ধারণা জানানো সবাইকে। অনুবাদ কমিউনিটি-চালিত - সংশোধন qml/translations.js-এ এক লাইনের সম্পাদনা।",
@@ -10902,7 +10901,8 @@ var catalogs = {
         "share": "শেয়ার করুন",
         "mediaOnCard": "মেমরি কার্ডে মিডিয়া সংরক্ষণ করুন",
         "mediaOnCardDesc": "নতুন ছবি, ভিডিও ও ফাইল কার্ডের BadsApp ফোল্ডারে যাবে। আগে পাওয়াগুলো যেখানে আছে সেখানেই থাকবে।",
-        "mediaNoCard": "কোনো মেমরি কার্ড পাওয়া যায়নি"
+        "mediaNoCard": "কোনো মেমরি কার্ড পাওয়া যায়নি",
+        "aboutDonate": "harbour-whatsapp-এর লেখককে সহায়তা করুন"
     },
     "ca": {
         "accounts": "Comptes",
@@ -10961,7 +10961,6 @@ var catalogs = {
         "aboutDeveloper": "Desenvolupat per Sebastian Matkovich (smatkovi), Viena",
         "aboutSource": "Codi font a GitHub",
         "aboutIssues": "Informa d'un problema",
-        "aboutDonate": "Dona suport al desenvolupament",
         "aboutDonatePaypal": "Dona per PayPal",
         "aboutDonateLiberapay": "Dona per Liberapay",
         "aboutThanks": "Gràcies a la comunitat: rdomschk (traducció a l'alemany i proves incansables), kempertom, tom_i, rob_k, i tothom qui informa de problemes i idees a OpenRepos. Les traduccions les fa la comunitat: les correccions són canvis d'una sola línia a qml/translations.js.",
@@ -11321,7 +11320,8 @@ var catalogs = {
         "share": "Comparteix",
         "mediaOnCard": "Desa els fitxers multimèdia a la targeta de memòria",
         "mediaOnCardDesc": "Les imatges, vídeos i fitxers nous van a la carpeta BadsApp de la targeta. Els ja rebuts es queden on són.",
-        "mediaNoCard": "No s'ha trobat cap targeta de memòria"
+        "mediaNoCard": "No s'ha trobat cap targeta de memòria",
+        "aboutDonate": "Dona suport a l'autor de harbour-whatsapp"
     },
     "eu": {
         "accounts": "Kontuak",
@@ -11380,7 +11380,6 @@ var catalogs = {
         "aboutDeveloper": "Sebastian Matkovich (smatkovi) garatzailea, Viena",
         "aboutSource": "Iturburu-kodea GitHub-en",
         "aboutIssues": "Jakinarazi arazo bat",
-        "aboutDonate": "Lagundu garapena",
         "aboutDonatePaypal": "Eman dohaintza PayPal bidez",
         "aboutDonateLiberapay": "Eman dohaintza Liberapay bidez",
         "aboutThanks": "Eskerrak komunitateari: rdomschk (alemanerako itzulpena eta proba nekaezinak), kempertom, tom_i, rob_k, eta OpenRepos-en arazoak eta ideiak jakinarazten dituzten guztiei. Itzulpenak komunitatearenak dira: zuzenketak lerro bakarreko aldaketak dira qml/translations.js fitxategian.",
@@ -11740,7 +11739,8 @@ var catalogs = {
         "share": "Partekatu",
         "mediaOnCard": "Gorde multimedia memoria-txartelean",
         "mediaOnCardDesc": "Irudi, bideo eta fitxategi berriak txarteleko BadsApp karpetara doaz. Lehendik jasotakoak dauden lekuan geratzen dira.",
-        "mediaNoCard": "Ez da memoria-txartelik aurkitu"
+        "mediaNoCard": "Ez da memoria-txartelik aurkitu",
+        "aboutDonate": "Lagundu harbour-whatsapp-en egileari"
     },
     "fa": {
         "accounts": "حساب‌ها",
@@ -11799,7 +11799,6 @@ var catalogs = {
         "aboutDeveloper": "توسعه‌دهنده: Sebastian Matkovich (smatkovi)، وین",
         "aboutSource": "کد منبع در GitHub",
         "aboutIssues": "گزارش مشکل",
-        "aboutDonate": "حمایت از توسعه",
         "aboutDonatePaypal": "کمک مالی از طریق PayPal",
         "aboutDonateLiberapay": "کمک مالی از طریق Liberapay",
         "aboutThanks": "سپاس از جامعه: rdomschk (ترجمهٔ آلمانی و آزمایش خستگی‌ناپذیر)، kempertom، tom_i، rob_k، و همهٔ کسانی که در OpenRepos مشکلات و ایده‌ها را گزارش می‌کنند. ترجمه‌ها را جامعه انجام می‌دهد - اصلاحات ویرایش‌های تک‌خطی در qml/translations.js هستند.",
@@ -12159,7 +12158,8 @@ var catalogs = {
         "share": "اشتراک‌گذاری",
         "mediaOnCard": "ذخیره رسانه‌ها روی کارت حافظه",
         "mediaOnCardDesc": "تصاویر، ویدیوها و فایل‌های جدید به پوشه BadsApp کارت می‌روند. موارد دریافت‌شده قبلی سر جای خود می‌مانند.",
-        "mediaNoCard": "کارت حافظه‌ای پیدا نشد"
+        "mediaNoCard": "کارت حافظه‌ای پیدا نشد",
+        "aboutDonate": "حمایت از نویسنده harbour-whatsapp"
     },
     "gl": {
         "accounts": "Contas",
@@ -12218,7 +12218,6 @@ var catalogs = {
         "aboutDeveloper": "Desenvolvido por Sebastian Matkovich (smatkovi), Viena",
         "aboutSource": "Código fonte en GitHub",
         "aboutIssues": "Informar dun problema",
-        "aboutDonate": "Apoiar o desenvolvemento",
         "aboutDonatePaypal": "Doar por PayPal",
         "aboutDonateLiberapay": "Doar por Liberapay",
         "aboutThanks": "Grazas á comunidade: rdomschk (tradución ao alemán e probas incansables), kempertom, tom_i, rob_k, e a todos os que informan de problemas e ideas en OpenRepos. As traducións fainas a comunidade: as correccións son cambios dunha soa liña en qml/translations.js.",
@@ -12578,7 +12577,8 @@ var catalogs = {
         "share": "Compartir",
         "mediaOnCard": "Gardar os ficheiros multimedia na tarxeta de memoria",
         "mediaOnCardDesc": "As novas imaxes, vídeos e ficheiros van ao cartafol BadsApp da tarxeta. Os xa recibidos quedan onde están.",
-        "mediaNoCard": "Non se atopou ningunha tarxeta de memoria"
+        "mediaNoCard": "Non se atopou ningunha tarxeta de memoria",
+        "aboutDonate": "Apoiar o autor de harbour-whatsapp"
     },
     "he": {
         "accounts": "חשבונות",
@@ -12637,7 +12637,6 @@ var catalogs = {
         "aboutDeveloper": "פותח על ידי Sebastian Matkovich‏ (smatkovi), וינה",
         "aboutSource": "קוד המקור ב-GitHub",
         "aboutIssues": "דיווח על בעיה",
-        "aboutDonate": "תמיכה בפיתוח",
         "aboutDonatePaypal": "תרומה דרך PayPal",
         "aboutDonateLiberapay": "תרומה דרך Liberapay",
         "aboutThanks": "תודה לקהילה: rdomschk (התרגום לגרמנית ובדיקות בלתי נלאות), kempertom, tom_i, rob_k, וכל מי שמדווח על בעיות ורעיונות ב-OpenRepos. התרגומים נעשים על ידי הקהילה - תיקונים הם עריכות של שורה אחת ב-qml/translations.js.",
@@ -12997,7 +12996,8 @@ var catalogs = {
         "share": "שיתוף",
         "mediaOnCard": "שמירת מדיה בכרטיס הזיכרון",
         "mediaOnCardDesc": "תמונות, סרטונים וקבצים חדשים נשמרים בתיקיית BadsApp שבכרטיס. מה שכבר התקבל נשאר במקומו.",
-        "mediaNoCard": "לא נמצא כרטיס זיכרון"
+        "mediaNoCard": "לא נמצא כרטיס זיכרון",
+        "aboutDonate": "תמיכה במחבר של harbour-whatsapp"
     },
     "hi": {
         "accounts": "खाते",
@@ -13056,7 +13056,6 @@ var catalogs = {
         "aboutDeveloper": "Sebastian Matkovich (smatkovi), वियना द्वारा विकसित",
         "aboutSource": "GitHub पर सोर्स कोड",
         "aboutIssues": "समस्या बताएँ",
-        "aboutDonate": "विकास में सहयोग करें",
         "aboutDonatePaypal": "PayPal से दान करें",
         "aboutDonateLiberapay": "Liberapay से दान करें",
         "aboutThanks": "समुदाय का धन्यवाद: rdomschk (जर्मन अनुवाद और अथक परीक्षण), kempertom, tom_i, rob_k, और OpenRepos पर समस्याएँ और विचार बताने वाले सभी। अनुवाद समुदाय करता है - सुधार qml/translations.js में एक पंक्ति के संपादन हैं।",
@@ -13416,7 +13415,8 @@ var catalogs = {
         "share": "साझा करें",
         "mediaOnCard": "मीडिया को मेमोरी कार्ड पर रखें",
         "mediaOnCardDesc": "नई तस्वीरें, वीडियो और फ़ाइलें कार्ड के BadsApp फ़ोल्डर में जाती हैं। पहले से मिली फ़ाइलें वहीं रहती हैं।",
-        "mediaNoCard": "कोई मेमोरी कार्ड नहीं मिला"
+        "mediaNoCard": "कोई मेमोरी कार्ड नहीं मिला",
+        "aboutDonate": "harbour-whatsapp के लेखक का समर्थन करें"
     },
     "hr": {
         "accounts": "Računi",
@@ -13475,7 +13475,6 @@ var catalogs = {
         "aboutDeveloper": "Razvio Sebastian Matkovich (smatkovi), Beč",
         "aboutSource": "Izvorni kôd na GitHubu",
         "aboutIssues": "Prijavi problem",
-        "aboutDonate": "Podrži razvoj",
         "aboutDonatePaypal": "Doniraj putem PayPala",
         "aboutDonateLiberapay": "Doniraj putem Liberapaya",
         "aboutThanks": "Hvala zajednici: rdomschk (njemački prijevod i neumorno testiranje), kempertom, tom_i, rob_k i svima koji prijavljuju probleme i ideje na OpenReposu. Prijevode stvara zajednica - ispravci su izmjene od jednog retka u qml/translations.js.",
@@ -13835,7 +13834,8 @@ var catalogs = {
         "share": "Podijeli",
         "mediaOnCard": "Spremaj medije na memorijsku karticu",
         "mediaOnCardDesc": "Nove slike, videozapisi i datoteke idu u mapu BadsApp na kartici. Već primljeni ostaju gdje jesu.",
-        "mediaNoCard": "Memorijska kartica nije pronađena"
+        "mediaNoCard": "Memorijska kartica nije pronađena",
+        "aboutDonate": "Podrži autora harbour-whatsapp"
     },
     "id": {
         "accounts": "Akun",
@@ -13894,7 +13894,6 @@ var catalogs = {
         "aboutDeveloper": "Dikembangkan oleh Sebastian Matkovich (smatkovi), Wina",
         "aboutSource": "Kode sumber di GitHub",
         "aboutIssues": "Laporkan masalah",
-        "aboutDonate": "Dukung pengembangan",
         "aboutDonatePaypal": "Donasi lewat PayPal",
         "aboutDonateLiberapay": "Donasi lewat Liberapay",
         "aboutThanks": "Terima kasih kepada komunitas: rdomschk (terjemahan bahasa Jerman dan pengujian tanpa lelah), kempertom, tom_i, rob_k, dan semua yang melaporkan masalah dan ide di OpenRepos. Terjemahan dikerjakan komunitas - koreksi cukup mengubah satu baris di qml/translations.js.",
@@ -14254,7 +14253,8 @@ var catalogs = {
         "share": "Bagikan",
         "mediaOnCard": "Simpan media di kartu memori",
         "mediaOnCardDesc": "Gambar, video, dan berkas baru masuk ke folder BadsApp di kartu. Yang sudah diterima tetap di tempatnya.",
-        "mediaNoCard": "Kartu memori tidak ditemukan"
+        "mediaNoCard": "Kartu memori tidak ditemukan",
+        "aboutDonate": "Dukung pembuat harbour-whatsapp"
     },
     "ja": {
         "accounts": "アカウント",
@@ -14313,7 +14313,6 @@ var catalogs = {
         "aboutDeveloper": "開発：Sebastian Matkovich (smatkovi)、ウィーン",
         "aboutSource": "GitHub のソースコード",
         "aboutIssues": "問題を報告",
-        "aboutDonate": "開発を支援",
         "aboutDonatePaypal": "PayPal で寄付",
         "aboutDonateLiberapay": "Liberapay で寄付",
         "aboutThanks": "コミュニティの皆さまに感謝します：rdomschk（ドイツ語翻訳と粘り強いテスト）、kempertom、tom_i、rob_k、そして OpenRepos で問題やアイデアを報告してくださったすべての方々。翻訳はコミュニティ主導です - 修正は qml/translations.js の1行を編集するだけです。",
@@ -14673,7 +14672,8 @@ var catalogs = {
         "share": "共有",
         "mediaOnCard": "メディアをメモリーカードに保存",
         "mediaOnCardDesc": "新しい画像、動画、ファイルはカードの BadsApp フォルダに保存されます。受信済みのものはそのままです。",
-        "mediaNoCard": "メモリーカードが見つかりません"
+        "mediaNoCard": "メモリーカードが見つかりません",
+        "aboutDonate": "harbour-whatsapp の作者を支援"
     },
     "ko": {
         "accounts": "계정",
@@ -14732,7 +14732,6 @@ var catalogs = {
         "aboutDeveloper": "개발: Sebastian Matkovich (smatkovi), 빈",
         "aboutSource": "GitHub 소스 코드",
         "aboutIssues": "문제 신고",
-        "aboutDonate": "개발 후원",
         "aboutDonatePaypal": "PayPal로 기부",
         "aboutDonateLiberapay": "Liberapay로 기부",
         "aboutThanks": "커뮤니티에 감사드립니다: rdomschk(독일어 번역과 끈기 있는 테스트), kempertom, tom_i, rob_k, 그리고 OpenRepos에서 문제와 아이디어를 제보해 주신 모든 분들. 번역은 커뮤니티 주도로 이루어집니다 - 수정은 qml/translations.js의 한 줄만 고치면 됩니다.",
@@ -15092,7 +15091,8 @@ var catalogs = {
         "share": "공유",
         "mediaOnCard": "미디어를 메모리 카드에 저장",
         "mediaOnCardDesc": "새 사진, 동영상, 파일은 카드의 BadsApp 폴더에 저장됩니다. 이미 받은 항목은 그대로 유지됩니다.",
-        "mediaNoCard": "메모리 카드를 찾을 수 없습니다"
+        "mediaNoCard": "메모리 카드를 찾을 수 없습니다",
+        "aboutDonate": "harbour-whatsapp 개발자 후원하기"
     },
     "ms": {
         "accounts": "Akaun",
@@ -15151,7 +15151,6 @@ var catalogs = {
         "aboutDeveloper": "Dibangunkan oleh Sebastian Matkovich (smatkovi), Vienna",
         "aboutSource": "Kod sumber di GitHub",
         "aboutIssues": "Laporkan isu",
-        "aboutDonate": "Sokong pembangunan",
         "aboutDonatePaypal": "Derma melalui PayPal",
         "aboutDonateLiberapay": "Derma melalui Liberapay",
         "aboutThanks": "Terima kasih kepada komuniti: rdomschk (terjemahan Jerman dan ujian tanpa jemu), kempertom, tom_i, rob_k, dan semua yang melaporkan isu dan idea di OpenRepos. Terjemahan dipacu komuniti - pembetulan ialah suntingan satu baris dalam qml/translations.js.",
@@ -15511,7 +15510,8 @@ var catalogs = {
         "share": "Kongsi",
         "mediaOnCard": "Simpan media pada kad memori",
         "mediaOnCardDesc": "Gambar, video dan fail baharu disimpan dalam folder BadsApp pada kad. Yang sudah diterima kekal di tempatnya.",
-        "mediaNoCard": "Tiada kad memori ditemui"
+        "mediaNoCard": "Tiada kad memori ditemui",
+        "aboutDonate": "Sokong pengarang harbour-whatsapp"
     },
     "ro": {
         "accounts": "Conturi",
@@ -15570,7 +15570,6 @@ var catalogs = {
         "aboutDeveloper": "Dezvoltat de Sebastian Matkovich (smatkovi), Viena",
         "aboutSource": "Cod sursă pe GitHub",
         "aboutIssues": "Raportează o problemă",
-        "aboutDonate": "Susține dezvoltarea",
         "aboutDonatePaypal": "Donează prin PayPal",
         "aboutDonateLiberapay": "Donează prin Liberapay",
         "aboutThanks": "Mulțumiri comunității: rdomschk (traducerea în germană și teste neobosite), kempertom, tom_i, rob_k și tuturor celor care raportează probleme și idei pe OpenRepos. Traducerile sunt făcute de comunitate - corecturile sunt modificări de o singură linie în qml/translations.js.",
@@ -15930,7 +15929,8 @@ var catalogs = {
         "share": "Partajează",
         "mediaOnCard": "Stochează conținutul media pe cardul de memorie",
         "mediaOnCardDesc": "Imaginile, videoclipurile și fișierele noi ajung în dosarul BadsApp de pe card. Cele deja primite rămân unde sunt.",
-        "mediaNoCard": "Nu s-a găsit niciun card de memorie"
+        "mediaNoCard": "Nu s-a găsit niciun card de memorie",
+        "aboutDonate": "Susține autorul harbour-whatsapp"
     },
     "sk": {
         "accounts": "Účty",
@@ -15989,7 +15989,6 @@ var catalogs = {
         "aboutDeveloper": "Vyvinul Sebastian Matkovich (smatkovi), Viedeň",
         "aboutSource": "Zdrojový kód na GitHube",
         "aboutIssues": "Nahlásiť problém",
-        "aboutDonate": "Podporiť vývoj",
         "aboutDonatePaypal": "Prispieť cez PayPal",
         "aboutDonateLiberapay": "Prispieť cez Liberapay",
         "aboutThanks": "Vďaka komunite: rdomschk (nemecký preklad a neúnavné testovanie), kempertom, tom_i, rob_k a všetkým, ktorí hlásia problémy a nápady na OpenRepos. Preklady tvorí komunita - opravy sú jednoriadkové úpravy v qml/translations.js.",
@@ -16349,7 +16348,8 @@ var catalogs = {
         "share": "Zdieľať",
         "mediaOnCard": "Ukladať médiá na pamäťovú kartu",
         "mediaOnCardDesc": "Nové obrázky, videá a súbory sa ukladajú do priečinka BadsApp na karte. Už prijaté zostávajú na mieste.",
-        "mediaNoCard": "Pamäťová karta sa nenašla"
+        "mediaNoCard": "Pamäťová karta sa nenašla",
+        "aboutDonate": "Podporiť autora harbour-whatsapp"
     },
     "sr": {
         "accounts": "Налози",
@@ -16408,7 +16408,6 @@ var catalogs = {
         "aboutDeveloper": "Развио Sebastian Matkovich (smatkovi), Беч",
         "aboutSource": "Изворни кôд на GitHub-у",
         "aboutIssues": "Пријави проблем",
-        "aboutDonate": "Подржи развој",
         "aboutDonatePaypal": "Донирај преко PayPal-а",
         "aboutDonateLiberapay": "Донирај преко Liberapay-а",
         "aboutThanks": "Хвала заједници: rdomschk (немачки превод и неуморно тестирање), kempertom, tom_i, rob_k и свима који пријављују проблеме и идеје на OpenRepos-у. Преводе ствара заједница - исправке су измене од једног реда у qml/translations.js.",
@@ -16768,7 +16767,8 @@ var catalogs = {
         "share": "Подели",
         "mediaOnCard": "Чувај медије на меморијској картици",
         "mediaOnCardDesc": "Нове слике, видео-снимци и датотеке иду у фасциклу BadsApp на картици. Већ примљени остају где јесу.",
-        "mediaNoCard": "Меморијска картица није пронађена"
+        "mediaNoCard": "Меморијска картица није пронађена",
+        "aboutDonate": "Подржите аутора harbour-whatsapp"
     },
     "sw": {
         "accounts": "Akaunti",
@@ -16827,7 +16827,6 @@ var catalogs = {
         "aboutDeveloper": "Imetengenezwa na Sebastian Matkovich (smatkovi), Vienna",
         "aboutSource": "Msimbo chanzo kwenye GitHub",
         "aboutIssues": "Ripoti tatizo",
-        "aboutDonate": "Saidia uendelezaji",
         "aboutDonatePaypal": "Changia kupitia PayPal",
         "aboutDonateLiberapay": "Changia kupitia Liberapay",
         "aboutThanks": "Asante kwa jumuiya: rdomschk (tafsiri ya Kijerumani na majaribio yasiyochoka), kempertom, tom_i, rob_k, na kila mtu anayeripoti matatizo na mawazo kwenye OpenRepos. Tafsiri zinaendeshwa na jumuiya - marekebisho ni mabadiliko ya mstari mmoja katika qml/translations.js.",
@@ -17187,7 +17186,8 @@ var catalogs = {
         "share": "Shiriki",
         "mediaOnCard": "Hifadhi midia kwenye kadi ya kumbukumbu",
         "mediaOnCardDesc": "Picha, video na faili mpya huenda kwenye folda ya BadsApp ya kadi. Zilizopokelewa tayari hubaki zilipo.",
-        "mediaNoCard": "Hakuna kadi ya kumbukumbu iliyopatikana"
+        "mediaNoCard": "Hakuna kadi ya kumbukumbu iliyopatikana",
+        "aboutDonate": "Msaidie mwandishi wa harbour-whatsapp"
     },
     "th": {
         "accounts": "บัญชี",
@@ -17246,7 +17246,6 @@ var catalogs = {
         "aboutDeveloper": "พัฒนาโดย Sebastian Matkovich (smatkovi) เวียนนา",
         "aboutSource": "ซอร์สโค้ดบน GitHub",
         "aboutIssues": "รายงานปัญหา",
-        "aboutDonate": "สนับสนุนการพัฒนา",
         "aboutDonatePaypal": "บริจาคผ่าน PayPal",
         "aboutDonateLiberapay": "บริจาคผ่าน Liberapay",
         "aboutThanks": "ขอบคุณชุมชน: rdomschk (แปลภาษาเยอรมันและทดสอบอย่างไม่รู้จักเหน็ดเหนื่อย) kempertom, tom_i, rob_k และทุกคนที่รายงานปัญหาและเสนอไอเดียบน OpenRepos การแปลขับเคลื่อนโดยชุมชน - การแก้ไขคือการแก้บรรทัดเดียวใน qml/translations.js",
@@ -17606,7 +17605,8 @@ var catalogs = {
         "share": "แชร์",
         "mediaOnCard": "เก็บสื่อไว้ในการ์ดหน่วยความจำ",
         "mediaOnCardDesc": "รูปภาพ วิดีโอ และไฟล์ใหม่จะถูกเก็บในโฟลเดอร์ BadsApp ของการ์ด ส่วนที่ได้รับแล้วจะอยู่ที่เดิม",
-        "mediaNoCard": "ไม่พบการ์ดหน่วยความจำ"
+        "mediaNoCard": "ไม่พบการ์ดหน่วยความจำ",
+        "aboutDonate": "สนับสนุนผู้เขียน harbour-whatsapp"
     },
     "uk": {
         "accounts": "Облікові записи",
@@ -17665,7 +17665,6 @@ var catalogs = {
         "aboutDeveloper": "Розробник: Sebastian Matkovich (smatkovi), Відень",
         "aboutSource": "Вихідний код на GitHub",
         "aboutIssues": "Повідомити про проблему",
-        "aboutDonate": "Підтримати розробку",
         "aboutDonatePaypal": "Пожертвувати через PayPal",
         "aboutDonateLiberapay": "Пожертвувати через Liberapay",
         "aboutThanks": "Дякуємо спільноті: rdomschk (німецький переклад і невтомне тестування), kempertom, tom_i, rob_k та всім, хто повідомляє про проблеми й ідеї на OpenRepos. Переклади роблять спільнотою - виправлення це правки в один рядок у qml/translations.js.",
@@ -18025,7 +18024,8 @@ var catalogs = {
         "share": "Поділитися",
         "mediaOnCard": "Зберігати медіа на карті пам'яті",
         "mediaOnCardDesc": "Нові зображення, відео та файли потрапляють до теки BadsApp на карті. Уже отримані залишаються на місці.",
-        "mediaNoCard": "Карту пам'яті не знайдено"
+        "mediaNoCard": "Карту пам'яті не знайдено",
+        "aboutDonate": "Підтримати автора harbour-whatsapp"
     },
     "ur": {
         "accounts": "اکاؤنٹس",
@@ -18084,7 +18084,6 @@ var catalogs = {
         "aboutDeveloper": "تیار کنندہ Sebastian Matkovich (smatkovi)، ویانا",
         "aboutSource": "GitHub پر سورس کوڈ",
         "aboutIssues": "مسئلے کی اطلاع دیں",
-        "aboutDonate": "ترقی کی معاونت کریں",
         "aboutDonatePaypal": "PayPal سے عطیہ",
         "aboutDonateLiberapay": "Liberapay سے عطیہ",
         "aboutThanks": "کمیونٹی کا شکریہ: rdomschk (جرمن ترجمہ اور انتھک جانچ)، kempertom، tom_i، rob_k، اور ہر وہ شخص جو OpenRepos پر مسائل اور خیالات بتاتا ہے۔ ترجمے کمیونٹی کرتی ہے - اصلاحات qml/translations.js میں ایک سطر کی ترمیم ہیں۔",
@@ -18444,7 +18443,8 @@ var catalogs = {
         "share": "شیئر کریں",
         "mediaOnCard": "میڈیا میموری کارڈ پر محفوظ کریں",
         "mediaOnCardDesc": "نئی تصاویر، ویڈیوز اور فائلیں کارڈ کے BadsApp فولڈر میں جاتی ہیں۔ پہلے سے موصول شدہ اپنی جگہ رہتی ہیں۔",
-        "mediaNoCard": "کوئی میموری کارڈ نہیں ملا"
+        "mediaNoCard": "کوئی میموری کارڈ نہیں ملا",
+        "aboutDonate": "harbour-whatsapp کے مصنف کی مدد کریں"
     },
     "vi": {
         "accounts": "Tài khoản",
@@ -18503,7 +18503,6 @@ var catalogs = {
         "aboutDeveloper": "Phát triển bởi Sebastian Matkovich (smatkovi), Vienna",
         "aboutSource": "Mã nguồn trên GitHub",
         "aboutIssues": "Báo lỗi",
-        "aboutDonate": "Ủng hộ phát triển",
         "aboutDonatePaypal": "Ủng hộ qua PayPal",
         "aboutDonateLiberapay": "Ủng hộ qua Liberapay",
         "aboutThanks": "Cảm ơn cộng đồng: rdomschk (bản dịch tiếng Đức và kiểm thử không mệt mỏi), kempertom, tom_i, rob_k, và tất cả những ai báo lỗi và góp ý trên OpenRepos. Bản dịch do cộng đồng đóng góp - chỉnh sửa chỉ là sửa một dòng trong qml/translations.js.",
@@ -18863,7 +18862,8 @@ var catalogs = {
         "share": "Chia sẻ",
         "mediaOnCard": "Lưu phương tiện vào thẻ nhớ",
         "mediaOnCardDesc": "Hình ảnh, video và tệp mới được lưu vào thư mục BadsApp trên thẻ. Những gì đã nhận vẫn ở nguyên chỗ cũ.",
-        "mediaNoCard": "Không tìm thấy thẻ nhớ"
+        "mediaNoCard": "Không tìm thấy thẻ nhớ",
+        "aboutDonate": "Ủng hộ tác giả của harbour-whatsapp"
     },
     "yue": {
         "accounts": "帳戶",
@@ -18922,7 +18922,6 @@ var catalogs = {
         "aboutDeveloper": "由維也納嘅 Sebastian Matkovich (smatkovi) 開發",
         "aboutSource": "GitHub 上嘅原始碼",
         "aboutIssues": "回報問題",
-        "aboutDonate": "支持開發",
         "aboutDonatePaypal": "用 PayPal 捐款",
         "aboutDonateLiberapay": "用 Liberapay 捐款",
         "aboutThanks": "多謝社群：rdomschk（德文翻譯同不懈嘅測試）、kempertom、tom_i、rob_k，仲有所有喺 OpenRepos 回報問題同提供意見嘅人。翻譯係由社群主導 - 要改正只需要編輯 qml/translations.js 入面一行。",
@@ -19282,7 +19281,8 @@ var catalogs = {
         "share": "分享",
         "mediaOnCard": "將媒體儲存落記憶卡",
         "mediaOnCardDesc": "新嘅圖片、影片同檔案會放喺記憶卡嘅 BadsApp 資料夾。已經收到嘅唔會郁。",
-        "mediaNoCard": "搵唔到記憶卡"
+        "mediaNoCard": "搵唔到記憶卡",
+        "aboutDonate": "支持 harbour-whatsapp 嘅作者"
     },
     "zh-HK": {
         "accounts": "帳戶",
@@ -19341,7 +19341,6 @@ var catalogs = {
         "aboutDeveloper": "由維也納的 Sebastian Matkovich (smatkovi) 開發",
         "aboutSource": "GitHub 上的原始碼",
         "aboutIssues": "回報問題",
-        "aboutDonate": "支持開發",
         "aboutDonatePaypal": "透過 PayPal 捐款",
         "aboutDonateLiberapay": "透過 Liberapay 捐款",
         "aboutThanks": "感謝社群：rdomschk（德文翻譯和不懈的測試）、kempertom、tom_i、rob_k，以及所有在 OpenRepos 上回報問題與提供想法的人。翻譯由社群主導 - 修正只需編輯 qml/translations.js 中的一行。",
@@ -19701,7 +19700,8 @@ var catalogs = {
         "share": "分享",
         "mediaOnCard": "將媒體儲存到記憶卡",
         "mediaOnCardDesc": "新的圖片、影片和檔案會儲存到記憶卡的 BadsApp 資料夾。已接收的保持原位。",
-        "mediaNoCard": "找不到記憶卡"
+        "mediaNoCard": "找不到記憶卡",
+        "aboutDonate": "支持 harbour-whatsapp 的作者"
     },
     "zh-Hant": {
         "accounts": "帳號",
@@ -19760,7 +19760,6 @@ var catalogs = {
         "aboutDeveloper": "由維也納的 Sebastian Matkovich (smatkovi) 開發",
         "aboutSource": "GitHub 上的原始碼",
         "aboutIssues": "回報問題",
-        "aboutDonate": "支持開發",
         "aboutDonatePaypal": "透過 PayPal 捐款",
         "aboutDonateLiberapay": "透過 Liberapay 捐款",
         "aboutThanks": "感謝社群：rdomschk（德文翻譯和不懈的測試）、kempertom、tom_i、rob_k，以及所有在 OpenRepos 上回報問題與提供想法的人。翻譯由社群主導 - 修正只需編輯 qml/translations.js 中的一行。",
@@ -20120,7 +20119,8 @@ var catalogs = {
         "share": "分享",
         "mediaOnCard": "將媒體儲存到記憶卡",
         "mediaOnCardDesc": "新的圖片、影片和檔案會存到記憶卡的 BadsApp 資料夾。已接收的維持原位。",
-        "mediaNoCard": "找不到記憶卡"
+        "mediaNoCard": "找不到記憶卡",
+        "aboutDonate": "支持 harbour-whatsapp 的作者"
     }
 }
 
