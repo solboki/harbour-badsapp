@@ -105,6 +105,8 @@ var pendingRetriesMutex sync.Mutex
 
 type ChatSettings struct {
 	LastOpened int64  `json:"lastOpened,omitempty"`
+	// Up to when read receipts were sent to the senders
+	ReadSent int64 `json:"readSent,omitempty"`
 	Pinned     bool   `json:"pinned,omitempty"`
 	Muted      bool   `json:"muted,omitempty"`
 	Archived   bool   `json:"archived,omitempty"`
@@ -1092,6 +1094,10 @@ func initClient() error {
 	// whatsmeows Sofort-Reconnect hat beim Zwei-Instanzen-Gerangel den
 	// Session-Sturm befeuert, der in einer Server-Abmeldung endete
 	client.EnableAutoReconnect = false
+	// Delivery receipts must not depend on the "hide my presence" setting:
+	// without this they are sent as "inactive" and the sender keeps a
+	// single tick until the phone itself comes online.
+	client.SetForceActiveDeliveryReceipts(true)
 	client.AddEventHandler(eventHandler)
 	// Voice calls: meowcaller installs its <call>/<ack> interception on the
 	// client, so it has to exist before the first Connect()
@@ -3737,8 +3743,10 @@ func main() {
 			}
 			cs := getChatSettings(c.JID)
 			chatSettingsMutex.Lock()
+			readSince := cs.LastOpened
 			cs.LastOpened = now
 			chatSettingsMutex.Unlock()
+			acknowledgeRead(c.JID, readSince)
 			n++
 		}
 		saveChatSettings()
@@ -3757,6 +3765,13 @@ func main() {
 		// App kam in den Vordergrund: Ereignisansicht aufraeumen
 		if nowActive && !wasActive {
 			go clearAllNotifications()
+		}
+		// back on screen with a conversation open: what arrived meanwhile
+		// is read now
+		if nowActive {
+			if open := r.URL.Query().Get("chat"); open != "" {
+				acknowledgeRead(open, 0)
+			}
 		}
 		w.Write([]byte("ok"))
 	})
@@ -3802,10 +3817,19 @@ func main() {
 		}
 		cs := getChatSettings(chat)
 		chatSettingsMutex.Lock()
+		readSince := cs.LastOpened
 		cs.LastOpened = time.Now().Unix()
 		chatSettingsMutex.Unlock()
 		saveChatSettings()
 		clearNotification(chat)
+		// Tell the senders that their messages were read - only while the
+		// application is on screen: the page keeps loading in the background
+		uiStateMutex.Lock()
+		onScreen := uiActive
+		uiStateMutex.Unlock()
+		if onScreen {
+			acknowledgeRead(chat, readSince)
+		}
 		// Praesenz genau hier abonnieren: eine Anfrage bei einer bewussten
 		// Handlung statt hunderter im Hintergrund
 		go subscribePresence(chat)
