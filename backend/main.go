@@ -1062,6 +1062,13 @@ func initClient() error {
 	// Ask the phone for the whole history, not only the recent part. The
 	// phone reads this when the device is linked, so it only takes effect
 	// for a new pairing.
+	// The name shown in "Linked devices" of the official application: this
+	// phone, not the library. Like the line below it is read when the
+	// device is linked, so an existing link keeps its old name.
+	if name := deviceDisplayName("/etc/hw-release", "/usr/share/ssu/board-mappings.d"); name != "" {
+		store.DeviceProps.Os = proto.String(name)
+		fmt.Printf("📱 linked device name: %s\n", name)
+	}
 	store.DeviceProps.RequireFullSync = proto.Bool(true)
 	if hc := store.DeviceProps.HistorySyncConfig; hc != nil {
 		// Ten years: larger values overflow a 32-bit count of seconds
