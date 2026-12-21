@@ -685,10 +685,10 @@ ApplicationWindow {
     property bool contactsOptIn: false
     property bool notificationsEnabled: false
     property bool sendByEnter: false
-    property bool chatGridView: false
+    property bool chatGridView: true
     property int gridColumns: 3
     // Kachelabstand in Halb-paddingSmall-Schritten; 1 = bisheriges Aussehen
-    property int tileGap: 1
+    property int tileGap: 10
     property bool showViewSwitcher: false
     property string appLanguage: ""
     readonly property string langCode: appLanguage !== "" ? appLanguage
@@ -1867,9 +1867,9 @@ ApplicationWindow {
                 contactsOptIn = p.contactSuggestions === "1"
                 notificationsEnabled = p.notifications === "1"
                 sendByEnter = p.send_by_enter === "1"
-                chatGridView = p.chat_grid === "1"
+                chatGridView = p.chat_grid !== "0"
                 gridColumns = Math.max(2, Math.min(6, parseInt(p.grid_columns || "3")))
-                tileGap = Math.max(0, Math.min(30, parseInt(p.tile_gap || "1")))
+                tileGap = Math.max(0, Math.min(30, parseInt(p.tile_gap || "10")))
                 showViewSwitcher = p.top_switcher === "1"
                 showNavBar = p.bottom_bar !== "0"
                 appLanguage = p.app_language || ""
@@ -2638,8 +2638,6 @@ ApplicationWindow {
                     anchors.centerIn: parent
                     width: parent.width
                     spacing: Theme.paddingSmall / 2
-                    // Same slot as the dot of the page entries
-                    Item { width: parent.width; height: Theme.paddingLarge }
                     Item {
                         width: parent.width
                         height: acctBarIcon.width
@@ -2670,6 +2668,8 @@ ApplicationWindow {
                         font.pixelSize: Theme.fontSizeTiny
                         color: acctItem.highlighted ? Theme.highlightColor : Theme.primaryColor
                     }
+                    // Same slot as the dot of the page entries
+                    Item { width: parent.width; height: Theme.paddingLarge }
                 }
             }
             Repeater {
@@ -2696,26 +2696,6 @@ ApplicationWindow {
                         anchors.centerIn: parent
                         width: parent.width
                         spacing: Theme.paddingSmall / 2
-
-                        // Sailfish-style glowing dot in the ambience colour,
-                        // centred above the icon of the current page. The
-                        // slot is reserved on every entry so icons line up.
-                        Item {
-                            id: dotSlot
-                            width: parent.width
-                            height: Theme.paddingLarge
-                            GlassItem {
-                                visible: barItem.current
-                                anchors.centerIn: parent
-                                // The visible dot is only the centre of the item
-                                width: Theme.paddingLarge * 2.5
-                                height: width
-                                radius: 0.22
-                                falloffRadius: 0.18
-                                color: Theme.highlightColor
-                                cache: false
-                            }
-                        }
 
                         Item {
                             width: parent.width
@@ -2767,6 +2747,26 @@ ApplicationWindow {
                             font.pixelSize: Theme.fontSizeTiny
                             color: barItem.current || barItem.highlighted
                                    ? Theme.highlightColor : Theme.primaryColor
+                        }
+
+                        // Sailfish-style glowing dot in the ambience colour,
+                        // centred below the icon and label of the current page. The
+                        // slot is reserved on every entry so icons line up.
+                        Item {
+                            id: dotSlot
+                            width: parent.width
+                            height: Theme.paddingLarge
+                            GlassItem {
+                                visible: barItem.current
+                                anchors.centerIn: parent
+                                // The visible dot is only the centre of the item
+                                width: Theme.paddingLarge * 2.5
+                                height: width
+                                radius: 0.22
+                                falloffRadius: 0.18
+                                color: Theme.highlightColor
+                                cache: false
+                            }
                         }
                     }
                 }
