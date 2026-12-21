@@ -1,0 +1,13 @@
+[Unit]
+Description=BadsApp: WhatsApp notifications while the application is closed
+Requires=lipstick.service
+After=lipstick.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/harbour-badsapp-service
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=user-session.target

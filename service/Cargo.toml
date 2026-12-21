@@ -1,0 +1,16 @@
+[package]
+name = "harbour-badsapp-service"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+description = "Background service of BadsApp: keeps the backend of every account running while the application is closed, so messages are notified"
+
+# No dependencies on purpose: the service only watches files and processes.
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

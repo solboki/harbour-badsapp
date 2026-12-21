@@ -30,21 +30,21 @@ func TestReleasePortFile(t *testing.T) {
 		return err == nil
 	}
 
-	boundPort = 8085
+	boundPort = 8185
 
-	write("8085")
+	write("8185")
 	releasePortFile()
 	if exists() {
 		t.Error("eigener Eintrag wurde nicht entfernt")
 	}
 
-	write("8086")
+	write("8186")
 	releasePortFile()
 	if !exists() {
 		t.Error("fremder Eintrag wurde faelschlich entfernt")
 	}
 
-	write("8085\n")
+	write("8185\n")
 	releasePortFile()
 	if exists() {
 		t.Error("eigener Eintrag mit Zeilenumbruch wurde nicht entfernt")

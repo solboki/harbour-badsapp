@@ -1,6 +1,8 @@
 package main
 
 import (
+	"rsc.io/qr"
+	"regexp"
 	"context"
 	"encoding/base64"
 	"encoding/hex"
@@ -41,8 +43,25 @@ import (
 	"go.mau.fi/whatsmeow/types"
 	"go.mau.fi/whatsmeow/types/events"
 	waLog "go.mau.fi/whatsmeow/util/log"
+	"go.mau.fi/whatsmeow/store"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
 )
+
+// Several accounts run as several backends, one per slot: each has its own
+// data directory (the working directory), its own port range and its own
+// Secrets collections, so that the single-session guard, the daemon
+// takeover and a logout never touch another account. Slot 0 is the first
+// account and behaves exactly as before.
+var accountSlot = func() int {
+	n, err := strconv.Atoi(os.Getenv("WA_SLOT"))
+	if err != nil || n < 0 || n > 8 {
+		return 0
+	}
+	return n
+}()
+var portLo = 8185 + 10*accountSlot
+var portHi = portLo + 4
 
 var version = "dev" // per -ldflags "-X main.version=X.Y.Z" gesetzt
 
@@ -128,12 +147,21 @@ func saveKnownChannels() {
 // die GUI als weg (Daemon-Fall).
 var uiActive bool
 var uiLastSeen time.Time
+
+// Conversation the application shows right now, "" when none
+var uiChat string
+
+func uiOpenChat() string {
+	uiStateMutex.Lock()
+	defer uiStateMutex.Unlock()
+	return uiChat
+}
 var uiStateMutex sync.Mutex
 
 // Als Daemon gestartet? (systemd-Unit setzt WA_DAEMON=1)
 var isDaemon = os.Getenv("WA_DAEMON") == "1"
 
-// Vom HTTP-Server gebundener Port (8085-8089) - u.a. fuer den
+// Vom HTTP-Server gebundener Port (8185-8189) - u.a. fuer den
 // D-Bus-Reply-Handler, der ans eigene /send delegiert
 var boundPort int
 
@@ -188,6 +216,37 @@ func connStats() (uptime time.Duration, drops int, offline time.Duration) {
 // nicht bis zu fuenf Minuten ausgesessen werden
 var connectWake = make(chan struct{}, 1)
 
+// Signalled by the first QR event of a login connection
+var qrSeen = make(chan struct{}, 1)
+
+// QR codes of the current login connection: the first is valid for 60
+// seconds, each following one for 20, then the server closes the connection
+// and the reconnect brings a new series.
+var (
+	qrMu    sync.Mutex
+	qrCodes []string
+	qrSince time.Time
+	qrGen   int
+)
+
+// currentQR returns the code to show now and a number that changes whenever
+// the picture does; "" when there is none.
+func currentQR() (string, int) {
+	qrMu.Lock()
+	defer qrMu.Unlock()
+	if len(qrCodes) == 0 || client == nil || client.Store.ID != nil {
+		return "", 0
+	}
+	idx := 0
+	if el := time.Since(qrSince); el > 60*time.Second {
+		idx = 1 + int((el-60*time.Second)/(20*time.Second))
+	}
+	if idx >= len(qrCodes) {
+		return "", 0
+	}
+	return qrCodes[idx], qrGen*100 + idx + 1
+}
+
 // Letzter von connman gemeldeter Zustand: offline|idle|ready|online.
 // "unknown" heisst, wir konnten ihn nicht ermitteln - dann wird der
 // periodische Versuch NICHT unterdrueckt, lieber einmal zu viel probieren
@@ -196,7 +255,7 @@ var netState = "unknown"
 // anotherInstanceConnected: haelt eine ANDERE lokale Instanz die Session?
 func anotherInstanceConnected() bool {
 	cl := &http.Client{Timeout: 1500 * time.Millisecond}
-	for p := 8085; p <= 8089; p++ {
+	for p := portLo; p <= portHi; p++ {
 		if p == boundPort {
 			continue
 		}
@@ -335,14 +394,14 @@ func daemonTakeover() {
 		return
 	}
 	cl := &http.Client{Timeout: 2 * time.Second}
-	for p := 8085; p <= 8089; p++ {
+	for p := portLo; p <= portHi; p++ {
 		if _, err := cl.Get(fmt.Sprintf("http://127.0.0.1:%d/status", p)); err == nil {
 			fmt.Printf("👑 daemon takeover: asking backend on :%d to quit\n", p)
 			cl.Get(fmt.Sprintf("http://127.0.0.1:%d/quit", p))
 		}
 	}
 	for i := 0; i < 30; i++ { // bis 3s warten, bis der Port frei ist
-		if _, err := cl.Get("http://127.0.0.1:8085/status"); err != nil {
+		if _, err := cl.Get(fmt.Sprintf("http://127.0.0.1:%d/status", portLo)); err != nil {
 			break
 		}
 		time.Sleep(100 * time.Millisecond)
@@ -387,8 +446,14 @@ func notifyIncoming(chatJid, title, preview string) {
 	prefsMutex.RLock()
 	enabled := prefs["notifications"] == "1"
 	prefsMutex.RUnlock()
-	if !enabled || guiPresent() || getChatSettings(chatJid).Muted {
+	// With the application in front, only the conversation being read
+	// stays silent: everything else is announced like when it is closed.
+	if !enabled || (guiPresent() && uiOpenChat() == chatJid) || getChatSettings(chatJid).Muted {
 		return
+	}
+	if acct, several := ownAccount(); several && acct.Emoji != "" {
+		// Several accounts: the sign of the account comes before the sender
+		title = acct.Emoji + " " + title
 	}
 	notifMutex.Lock()
 	notifCounts[chatJid]++
@@ -451,22 +516,37 @@ func notifyIncoming(chatJid, title, preview string) {
 	// Antworten direkt aus der Ereignisansicht (wie bei SMS): benannte
 	// Remote-Action mit type=input - lipstick zeigt Pfeil+Eingabefeld und
 	// ruft unser Reply(chatJid, <text>) am Session-Bus
-	replyTarget := "harbour.harbour-whatsapp / harbour.whatsapp.Gui replyFromNotification "
-	if isDaemon {
-		replyTarget = "harbour.whatsapp.backend / harbour.whatsapp.Backend Reply "
+	// The slot tells the application which account the conversation
+	// belongs to. Only the service of the first account can own the bus
+	// name the sandbox grants; the other accounts answer through the
+	// application.
+	slotArg := " " + qvariantStringB64(strconv.Itoa(accountSlot))
+	replyAction := "harbour.harbour-badsapp / harbour.badsapp.Gui replyFromNotification " + qvariantStringB64(chatJid) + slotArg
+	if isDaemon && accountSlot == 0 {
+		replyAction = "harbour.badsapp.backend / harbour.badsapp.Backend Reply " + qvariantStringB64(chatJid)
 	}
-	hints["x-nemo-remote-action-reply"] = dbus.MakeVariant(replyTarget + qvariantStringB64(chatJid))
+	hints["x-nemo-remote-action-reply"] = dbus.MakeVariant(replyAction)
 	hints["x-nemo-remote-action-type-reply"] = dbus.MakeVariant("input")
 	// Tippen auf den Eintrag oeffnet die Konversation: default-Aktion an
 	// den GUI-Namen - laeuft die App nicht, startet sailjaild sie (ExecDBus)
 	hints["x-nemo-remote-action-default"] = dbus.MakeVariant(
-		"harbour.harbour-whatsapp / harbour.whatsapp.Gui openChat " + qvariantStringB64(chatJid))
+		"harbour.harbour-badsapp / harbour.badsapp.Gui openChat " + qvariantStringB64(chatJid) + slotArg)
+	// Picture of the sender or of the group, shown in the events view
+	avatar := getAvatar(chatJid)
+	if avatar == "" {
+		avatar = downloadAvatar(chatJid)
+	}
+	if avatar != "" {
+		if abs, aerr := filepath.Abs(avatar); aerr == nil {
+			hints["image-path"] = dbus.MakeVariant(abs)
+		}
+	}
 	var id uint32
 	call := obj.Call("org.freedesktop.Notifications.Notify", 0,
 		// Derselbe Name wie in der App: sonst stehen im Ereignisfeld zwei
 		// Absender nebeneinander, und die Benachrichtigungen der App
 		// ersetzen die des Dienstes nicht mehr
-		notifAppName(), replaces, "harbour-whatsapp", title, body,
+		notifAppName(), replaces, "harbour-badsapp", title, body,
 		[]string{"default", "", "reply", replyLabel}, hints, int32(-1))
 	if call.Err != nil {
 		fmt.Printf("🔔 notification failed: %v\n", call.Err)
@@ -515,22 +595,22 @@ func (replyService) Reply(chatJid string, text string) *dbus.Error {
 
 // startReplyService besetzt den sandbox-erlaubten Busnamen
 // (sailjailclient.c: --dbus-user.own=OrganizationName.ApplicationName ->
-// harbour.harbour-whatsapp) und exportiert Reply. Retry, weil der Name
+// harbour.harbour-badsapp) und exportiert Reply. Retry, weil der Name
 // waehrend einer Takeover-Uebergabe noch dem Vorgaenger gehoeren kann.
 func startReplyService() {
-	// Nur der Daemon besitzt harbour.whatsapp.backend (Grant via
+	// Nur der Daemon besitzt harbour.badsapp.backend (Grant via
 	// Daemon-Desktop-File). Laeuft die App, beantwortet die GUI den
 	// Reply ueber ihren eigenen Namen - das Kind-Backend braucht keinen
-	if !isDaemon {
+	if !isDaemon || accountSlot != 0 {
 		return
 	}
 	for i := 0; i < 40; i++ {
 		conn, err := dbus.SessionBus()
 		if err == nil {
-			conn.Export(replyService{}, "/", "harbour.whatsapp.Backend")
-			reply, rerr := conn.RequestName("harbour.whatsapp.backend", dbus.NameFlagDoNotQueue)
+			conn.Export(replyService{}, "/", "harbour.badsapp.Backend")
+			reply, rerr := conn.RequestName("harbour.badsapp.backend", dbus.NameFlagDoNotQueue)
 			if rerr == nil && reply == dbus.RequestNameReplyPrimaryOwner {
-				fmt.Println("↩️ notification reply service ready (harbour.whatsapp.backend)")
+				fmt.Println("↩️ notification reply service ready (harbour.badsapp.backend)")
 				return
 			}
 			// Stilles Scheitern hat uns schon einmal in die Irre gefuehrt -
@@ -538,7 +618,7 @@ func startReplyService() {
 			// dbus-Erlaubnis, weil das Desktop-File die X-Maemo-Service-
 			// Zeile noch nicht hat -> %post-Migration + App-Neustart)
 			if i%4 == 0 {
-				fmt.Printf("↩️ reply service: cannot own harbour.whatsapp.backend yet (reply=%v err=%v) - desktop file missing X-Maemo-Service? retrying\n", reply, rerr)
+				fmt.Printf("↩️ reply service: cannot own harbour.badsapp.backend yet (reply=%v err=%v) - desktop file missing X-Maemo-Service? retrying\n", reply, rerr)
 			}
 		}
 		time.Sleep(15 * time.Second)
@@ -572,7 +652,7 @@ func notifySetupHint(body string) {
 		"category":               dbus.MakeVariant("x-nemo.messaging.im"),
 	}
 	obj.Call("org.freedesktop.Notifications.Notify", 0,
-		"WhatsApp", uint32(0), "harbour-whatsapp", "WhatsApp", body,
+		"BadsApp", uint32(0), "harbour-badsapp", "BadsApp", body,
 		[]string{}, hints, int32(-1))
 }
 
@@ -848,6 +928,9 @@ type Message struct {
 	PollVoters       map[string][]string `json:"pollVoters,omitempty"` // Nummer -> gewaehlte Optionen
 	Mentions         []string            `json:"mentions,omitempty"`   // erwaehnte Nummern
 	Forwarded        bool                `json:"forwarded,omitempty"`
+	// Delivery state of an own message: 0/1 sent, 2 delivered, 3 read.
+	// In a group it rises as soon as one participant reports it.
+	Status int `json:"status,omitempty"`
 	Live             bool                `json:"live,omitempty"`      // Live-Standort
 	Ephemeral        uint32              `json:"ephemeral,omitempty"` // Ablauf in Sekunden
 	PinnedInChat     bool                `json:"pinnedInChat,omitempty"`
@@ -882,10 +965,40 @@ func readFileBytes(filename string) ([]byte, error) {
 	return os.ReadFile(filename)
 }
 
+// The background service (harbour-badsapp-service) cannot read the
+// encrypted settings: this plain marker tells it that the account wants
+// notifications, i.e. a backend running while the application is closed.
+const notifMarkerFile = "notifications-on"
+
+func notifMarkerLoop() {
+	for {
+		if storesLoaded {
+			prefsMutex.RLock()
+			want := prefs["notifications"] == "1"
+			prefsMutex.RUnlock()
+			_, err := os.Stat(notifMarkerFile)
+			if want && err != nil {
+				os.WriteFile(notifMarkerFile, []byte("1"), 0600)
+			} else if !want && err == nil {
+				os.Remove(notifMarkerFile)
+			}
+		}
+		time.Sleep(5 * time.Second)
+	}
+}
+
 func initPaths() {
 	homeDir = os.Getenv("HOME")
 	if homeDir == "" {
 		homeDir = "/home/defaultuser"
+	}
+	// The background service names the data directory outright: the
+	// sandbox it starts us in does not keep the working directory.
+	if d := os.Getenv("WA_DATA_DIR"); d != "" {
+		os.MkdirAll(d, 0700)
+		if err := os.Chdir(d); err != nil {
+			fmt.Printf("📁 cannot enter %s: %v\n", d, err)
+		}
 	}
 	// cwd-Wache: der Datenordner leitet sich aus dem Arbeitsverzeichnis ab.
 	// Wer das Backend von Hand startet (oder wessen cwd die Sandbox nach
@@ -894,7 +1007,7 @@ func initPaths() {
 	// beim manuellen sailjail-Test. In dem Fall in den kanonischen
 	// App-Datenordner wechseln.
 	if wd, err := os.Getwd(); err == nil && (wd == homeDir || wd == "/") {
-		canonical := filepath.Join(homeDir, ".local", "share", "harbour", "harbour-whatsapp")
+		canonical := filepath.Join(homeDir, ".local", "share", "harbour", "harbour-badsapp")
 		os.MkdirAll(canonical, 0700)
 		if err := os.Chdir(canonical); err == nil {
 			fmt.Printf("📁 cwd was %s - switched to data dir %s\n", wd, canonical)
@@ -946,11 +1059,27 @@ func initDatabase() error {
 }
 
 func initClient() error {
+	// Ask the phone for the whole history, not only the recent part. The
+	// phone reads this when the device is linked, so it only takes effect
+	// for a new pairing.
+	store.DeviceProps.RequireFullSync = proto.Bool(true)
+	if hc := store.DeviceProps.HistorySyncConfig; hc != nil {
+		// Ten years: larger values overflow a 32-bit count of seconds
+		hc.FullSyncDaysLimit = proto.Uint32(3650)
+		hc.FullSyncSizeMbLimit = proto.Uint32(10240)
+		hc.StorageQuotaMb = proto.Uint32(10240)
+	}
 	device, err := container.GetFirstDevice(ctx)
 	if err != nil {
 		return err
 	}
-	clientLog := waLog.Stdout("Client", "WARN", true)
+	clientLevel := "WARN"
+	if _, err := os.Stat("debug-pairing"); err == nil {
+		// Created by hand next to the data to see what the server
+		// answers during a pairing; remove it afterwards
+		clientLevel = "DEBUG"
+	}
+	clientLog := waLog.Stdout("Client", clientLevel, true)
 	client = whatsmeow.NewClient(device, clientLog)
 	// Reconnects laufen ueber unsere Ein-Verbindungs-Wache mit Backoff -
 	// whatsmeows Sofort-Reconnect hat beim Zwei-Instanzen-Gerangel den
@@ -1037,6 +1166,80 @@ func extractMedia(msg *waE2E.Message) (mediaType, mimeType, fileName string, fil
 // anhaelt (Secrets-Halt, Fehlerpfad), beim Beenden leeren Zustand ueber
 // volle Dateien schreibt - genau das hat messages.enc geleert.
 var storesLoaded bool
+
+// scheduleSaveMessages coalesces bursts of changes into one write: the
+// store is a single encrypted file, rewritten whole each time, and a full
+// history import would otherwise rewrite it once per message.
+var saveMsgTimerMu sync.Mutex
+var saveMsgTimer *time.Timer
+
+func scheduleSaveMessages() {
+	saveMsgTimerMu.Lock()
+	defer saveMsgTimerMu.Unlock()
+	if saveMsgTimer != nil {
+		return
+	}
+	saveMsgTimer = time.AfterFunc(3*time.Second, func() {
+		saveMsgTimerMu.Lock()
+		saveMsgTimer = nil
+		saveMsgTimerMu.Unlock()
+		saveMessages()
+	})
+}
+
+// addMessagesBulk stores a batch of history messages in one pass. Messages
+// already known keep their content but gain the author and delivery state
+// when the earlier import had missed them.
+func addMessagesBulk(batch []Message) (added, repaired int) {
+	if len(batch) == 0 {
+		return 0, 0
+	}
+	msgMutex.Lock()
+	index := make(map[string]int, len(messages)+len(batch))
+	for i := range messages {
+		index[messages[i].ID] = i
+	}
+	for _, m := range batch {
+		if i, ok := index[m.ID]; ok {
+			changed := false
+			if messages[i].Sender == "" && m.Sender != "" {
+				messages[i].Sender = m.Sender
+				changed = true
+			}
+			if m.Status > messages[i].Status {
+				messages[i].Status = m.Status
+				changed = true
+			}
+			if changed {
+				repaired++
+			}
+			continue
+		}
+		index[m.ID] = len(messages)
+		messages = append(messages, m)
+		added++
+	}
+	msgMutex.Unlock()
+	if added > 0 || repaired > 0 {
+		scheduleSaveMessages()
+		bumpEvent()
+	}
+	return added, repaired
+}
+
+// messageKind names the payload of a message we do not display, for the
+// import statistics only (field name, never content).
+func messageKind(msg *waE2E.Message) string {
+	kind := "empty"
+	msg.ProtoReflect().Range(func(fd protoreflect.FieldDescriptor, _ protoreflect.Value) bool {
+		if string(fd.Name()) == "messageContextInfo" {
+			return true
+		}
+		kind = string(fd.Name())
+		return false
+	})
+	return kind
+}
 
 func saveMessages() {
 	if !storesLoaded {
@@ -1350,7 +1553,7 @@ func watchForDaemon() {
 // findDaemonPort looks for a running daemon on the ports we may use.
 func findDaemonPort() int {
 	cl := &http.Client{Timeout: 2 * time.Second}
-	for p := 8085; p <= 8089; p++ {
+	for p := portLo; p <= portHi; p++ {
 		if p == boundPort {
 			continue
 		}
@@ -1393,7 +1596,7 @@ func addMessage(m Message) {
 	}
 	messages = append(messages, m)
 	msgMutex.Unlock()
-	go saveMessages()
+	scheduleSaveMessages()
 	bumpEvent()
 }
 
@@ -1408,7 +1611,7 @@ func setMessagePinned(chatJid, msgID string, pinned bool) {
 	}
 	msgMutex.Unlock()
 	bumpEvent()
-	go saveMessages()
+	scheduleSaveMessages()
 }
 
 // updateLiveLocation aktualisiert den letzten Live-Standort desselben
@@ -1440,7 +1643,7 @@ func updateLiveLocation(chatJid, sender string, lat, lon float64, ts int64) bool
 			m.Latitude, m.Longitude = lat, lon
 			m.Timestamp = ts
 			m.Text = "📍 Live location"
-			go saveMessages()
+			scheduleSaveMessages()
 			return true
 		}
 	}
@@ -1506,7 +1709,7 @@ func cleanupEphemeral() {
 		os.Remove(f)
 	}
 	if changed {
-		go saveMessages()
+		scheduleSaveMessages()
 	}
 }
 
@@ -1664,7 +1867,7 @@ func validateStoredPaths() {
 	}
 	msgMutex.Unlock()
 	if cleared > 0 {
-		go saveMessages()
+		scheduleSaveMessages()
 	}
 	if removedAv > 0 || cleared > 0 {
 		fmt.Printf("🧹 Path validation: %d avatars re-queued, %d media paths cleared (files not accessible in sandbox)\n", removedAv, cleared)
@@ -1811,7 +2014,7 @@ func updateMessage(chatJid, msgID string, fn func(*Message)) bool {
 	for i := range messages {
 		if messages[i].ID == msgID && (chatJid == "" || messages[i].ChatJID == chatJid) {
 			fn(&messages[i])
-			go saveMessages()
+			scheduleSaveMessages()
 			bumpEvent()
 			return true
 		}
@@ -2497,6 +2700,25 @@ func eventHandler(evt interface{}) {
 		bumpEvent()
 
 	case *events.Receipt:
+		// Receipts from other people for our own messages drive the ticks
+		if !v.MessageSource.IsFromMe {
+			st := 0
+			switch v.Type {
+			case types.ReceiptTypeDelivered:
+				st = 2
+			case types.ReceiptTypeRead, types.ReceiptTypePlayed:
+				st = 3
+			}
+			if st > 0 {
+				for _, id := range v.MessageIDs {
+					updateMessage("", id, func(m *Message) {
+						if m.FromMe && m.Status < st {
+							m.Status = st
+						}
+					})
+				}
+			}
+		}
 		// Ebene 2 der Ungelesen-Logik: liest man den Chat am TELEFON,
 		// verteilt WhatsApp ein Receipt an alle Geraete - read-self bei
 		// deaktivierten Lesebestaetigungen, sonst read vom eigenen JID
@@ -2529,6 +2751,8 @@ func eventHandler(evt interface{}) {
 		lastError = ""
 		pairCode = ""
 		fmt.Println("✅ Paired!")
+		// A fresh pairing: let the UI offer the WhatsUp history once
+		os.WriteFile(whatsupOfferFile, []byte("1"), 0600)
 
 	case *events.LoggedOut:
 		isConnected = false
@@ -2537,8 +2761,32 @@ func eventHandler(evt interface{}) {
 		pairCode = ""
 		fmt.Println("❌ Logged out by server")
 
+	case *events.QR:
+		// The codes to show for scanning, one after the other
+		qrMu.Lock()
+		qrCodes = v.Codes
+		qrSince = time.Now()
+		qrGen++
+		qrMu.Unlock()
+		// The login socket is fully set up: a pairing code may be asked now
+		select {
+		case qrSeen <- struct{}{}:
+		default:
+		}
+
 	case *events.Disconnected:
 		isConnected = false
+		qrMu.Lock()
+		qrCodes = nil
+		qrMu.Unlock()
+		if pairCode != "" {
+			// A pairing code only lives as long as the connection it was
+			// asked on (about 160 seconds): showing it any longer makes
+			// the phone reject it
+			pairCode = ""
+			lastError = "pairing code expired"
+			fmt.Printf("📱 %s pairing code expired with its connection\n", time.Now().Format("15:04:05"))
+		}
 		if connState == "logged_out" || connState == "relogin_required" {
 			break
 		}
@@ -2626,8 +2874,17 @@ func eventHandler(evt interface{}) {
 		}
 
 	case *events.HistorySync:
-		fmt.Printf("📜 History sync: %d conversations, %d call log records\n",
+		fmt.Printf("📜 History sync %s (chunk %d, progress %d%%): %d conversations, %d call log records\n",
+			v.Data.GetSyncType(), v.Data.GetChunkOrder(), v.Data.GetProgress(),
 			len(v.Data.Conversations), len(v.Data.GetCallLogRecords()))
+		var batch []Message
+		seen, emptyConvs := 0, 0
+		skipped := map[string]int{}
+		// Shape of the entries that carry no message body: stub type and
+		// the names of the fields that are set (never their content)
+		stubTypes := map[string]int{}
+		stubFields := map[string]int{}
+		var oldest, newest int64
 		// Anrufe, die uns offline erreichten, kommen NUR hierueber zurueck:
 		// der Server wiederholt weder Angebot noch Ende, aber das Telefon
 		// synchronisiert sein Anrufprotokoll. Daraus tragen wir verpasste
@@ -2649,11 +2906,38 @@ func eventHandler(evt interface{}) {
 			if idx := strings.Index(jidStr, "@"); idx > 0 {
 				chatJid = jidStr[:idx]
 			}
+			if len(conv.Messages) == 0 {
+				emptyConvs++
+			}
 			for _, hm := range conv.Messages {
+				seen++
+				if hm.Message != nil {
+					if t := int64(hm.Message.GetMessageTimestamp()); t > 0 {
+						if oldest == 0 || t < oldest {
+							oldest = t
+						}
+						if t > newest {
+							newest = t
+						}
+					}
+				}
 				if hm.Message == nil || hm.Message.Message == nil {
+					skipped["no payload"]++
+					if hm.Message != nil {
+						stubTypes[hm.Message.GetMessageStubType().String()]++
+						var names []string
+						hm.Message.ProtoReflect().Range(func(fd protoreflect.FieldDescriptor, _ protoreflect.Value) bool {
+							names = append(names, string(fd.Name()))
+							return true
+						})
+						sort.Strings(names)
+						stubFields[strings.Join(names, "+")]++
+					}
 					continue
 				}
-				msg := hm.Message.Message
+				// Disappearing, view-once and similar messages wrap the
+				// real payload
+				msg := (&events.Message{RawMessage: hm.Message.Message}).UnwrapRaw().Message
 				var text string
 				if msg.Conversation != nil {
 					text = *msg.Conversation
@@ -2694,23 +2978,55 @@ func eventHandler(evt interface{}) {
 					if !strings.Contains(chatJid, "-") {
 						sender = chatJid
 					}
-					if p := hm.Message.GetKey().GetParticipant(); p != "" {
+					// Group history carries the author in the top-level
+					// participant field; the key only has it sometimes
+					p := hm.Message.GetParticipant()
+					if p == "" {
+						p = hm.Message.GetKey().GetParticipant()
+					}
+					if p != "" {
 						if pj, err := types.ParseJID(p); err == nil {
 							sender = resolvePN(pj, types.EmptyJID).User
 						}
 					}
-					addMessage(Message{
+					status := 0
+					if fromMe {
+						switch st := int(hm.Message.GetStatus()); {
+						case st >= 4:
+							status = 3
+						case st == 3:
+							status = 2
+						default:
+							status = 1
+						}
+					}
+					batch = append(batch, Message{
 						ID: msgID, Sender: sender, Text: text, Timestamp: ts,
 						FromMe: fromMe, ChatJID: chatJid,
 						MediaType: mediaType, MimeType: mimeType,
 						FileName: fileName, FileSize: fileSize,
 						Latitude: latitude, Longitude: longitude,
 						PollName: pollName, PollOptions: pollOptions, PollMultiple: pollMultiple,
+						Status: status,
 					})
+				} else {
+					skipped[messageKind(msg)]++
 				}
 			}
 		}
+		added, repaired := addMessagesBulk(batch)
 		go saveContacts()
+		summary := fmt.Sprintf("%s history sync %s chunk %d progress %d%%: %d conversations (%d without messages), %d messages from %s to %s, %d new, %d repaired, not displayable %v, stub types %v, stub fields %v, total stored %d\n",
+			time.Now().Format("2006-01-02 15:04:05"), v.Data.GetSyncType(), v.Data.GetChunkOrder(), v.Data.GetProgress(),
+			len(v.Data.Conversations), emptyConvs, seen,
+			time.Unix(oldest, 0).Format("2006-01-02"), time.Unix(newest, 0).Format("2006-01-02"),
+			added, repaired, skipped, stubTypes, stubFields, len(messages))
+		fmt.Print("📜 " + summary)
+		// Kept apart from backend.log, which is trimmed at every start
+		if f, err := os.OpenFile("history-import.log", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0600); err == nil {
+			f.WriteString(summary)
+			f.Close()
+		}
 		fmt.Printf("📜 Total messages: %d\n", len(messages))
 	}
 }
@@ -2920,6 +3236,7 @@ func main() {
 	daemonTakeover()
 	go startReplyService()
 	go daemonWatchdog()
+	go notifMarkerLoop()
 
 	// Bind the HTTP port FIRST, before the (potentially slow) Secrets
 	// handshake and DB initialization. The launcher and the UI can then
@@ -2928,7 +3245,7 @@ func main() {
 	// Loopback only - the API must never be reachable from the network.
 	var listener net.Listener
 	var port int
-	for p := 8085; p <= 8089; p++ {
+	for p := portLo; p <= portHi; p++ {
 		l, lerr := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", p))
 		if lerr == nil {
 			listener = l
@@ -2938,7 +3255,7 @@ func main() {
 		fmt.Printf("⚠️ Port %d unavailable: %v\n", p, lerr)
 	}
 	if listener == nil {
-		fmt.Println("❌ No free port in 8085-8089, exiting")
+		fmt.Printf("❌ No free port in %d-%d, exiting\n", portLo, portHi)
 		os.Exit(1)
 	}
 	boundPort = port
@@ -3036,7 +3353,9 @@ func main() {
 		json.NewEncoder(w).Encode(map[string]interface{}{
 			"connected":  isConnected,
 			"pairCode":   pairCode,
+			"qrSeq":      func() int { _, n := currentQR(); return n }(),
 			"phone":      phone,
+			"slot":       accountSlot,
 			"state":      state,
 			"lastError":  lastError,
 			"version":    version,
@@ -3151,7 +3470,7 @@ func main() {
 	}
 
 	// Daemon-Selbst-Update OHNE App: die installierte Version steht in
-	// /usr/share/harbour-whatsapp/VERSION (im Jail lesbar). Weicht sie von
+	// /usr/share/harbour-badsapp/VERSION (im Jail lesbar). Weicht sie von
 	// der eigenen ab, geordnet mit Exit 1 aussteigen - Restart=on-failure
 	// zieht den frisch installierten Binary hoch. Der QML-Trigger aus
 	// 0.9.177 bleibt als schnellerer Weg bestehen; dieser Pfad deckt
@@ -3161,9 +3480,9 @@ func main() {
 			for {
 				time.Sleep(5 * time.Minute)
 				iv := ""
-				if b, rerr := os.ReadFile("/usr/share/harbour-whatsapp/VERSION"); rerr == nil {
+				if b, rerr := os.ReadFile("/usr/share/harbour-badsapp/VERSION"); rerr == nil {
 					iv = strings.TrimSpace(string(b))
-				} else if b, derr := os.ReadFile("/usr/share/applications/harbour-whatsapp-daemon.desktop"); derr == nil {
+				} else if b, derr := os.ReadFile("/usr/share/applications/harbour-badsapp-daemon.desktop"); derr == nil {
 					// VERSION liegt ausserhalb des Daemon-Jails - das eigene
 					// Desktop-File ist dagegen whitelisted und traegt seit
 					// 0.9.182 einen X-Whatsapp-Version-Stempel aus der Spec
@@ -3214,7 +3533,7 @@ func main() {
 		// unlesbare wa.db (alter Klartext-Bestand oder fremder Schluessel) -
 		// ohne diesen Hinweis kostete genau dieser Fall drei Support-Runden
 		if strings.Contains(err.Error(), "not a database") {
-			fmt.Println("💡 wa.db is unreadable (old install or wrong key). Fresh start: delete ~/.local/share/harbour/harbour-whatsapp (NOT ~/.local/share/harbour-whatsapp - that legacy folder is unused) and pair again.")
+			fmt.Println("💡 wa.db is unreadable (old install or wrong key). Fresh start: delete ~/.local/share/harbour/harbour-badsapp (NOT ~/.local/share/harbour-badsapp - that legacy folder is unused) and pair again.")
 		}
 		return
 	}
@@ -3246,6 +3565,7 @@ func main() {
 	loadChatSettings()
 	loadKnownChannels()
 	loadPrefs()
+	applyMediaStorage()
 	validateStoredPaths()
 	loadContactsFromDisk()
 	loadAvatarsFromDisk()
@@ -3275,6 +3595,24 @@ func main() {
 	go watchNetwork()
 	go connectionWatchdog()
 
+	// The QR code to scan from WhatsApp on the phone ("Linked devices")
+	http.HandleFunc("/pair/qr.png", func(w http.ResponseWriter, r *http.Request) {
+		text, _ := currentQR()
+		if text == "" {
+			http.Error(w, "no QR code right now", 404)
+			return
+		}
+		code, err := qr.Encode(text, qr.L)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		code.Scale = 8
+		w.Header().Set("Content-Type", "image/png")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Write(code.PNG())
+	})
+
 	http.HandleFunc("/pair", func(w http.ResponseWriter, r *http.Request) {
 		if client == nil {
 			http.Error(w, "backend still starting, try again in a moment", 503)
@@ -3285,23 +3623,43 @@ func main() {
 			http.Error(w, "phone required", 400)
 			return
 		}
-		for i := 0; i < 30; i++ {
-			if client.IsConnected() {
-				break
-			}
-			time.Sleep(500 * time.Millisecond)
+		// The server closes a login connection about 160 seconds after it
+		// was opened, and the code dies with it. Ask on a fresh connection
+		// so the whole time is left to type the code on the phone - asked
+		// on the connection that had been waiting since the page opened,
+		// codes were rejected because they were already dead.
+		pairCode = ""
+		select {
+		case <-qrSeen:
+		default:
+		}
+		client.Disconnect()
+		if cerr := client.Connect(); cerr != nil {
+			http.Error(w, "not connected to WhatsApp servers: "+cerr.Error(), 500)
+			return
+		}
+		select {
+		case <-qrSeen:
+		case <-time.After(15 * time.Second):
 		}
 		if !client.IsConnected() {
 			http.Error(w, "not connected to WhatsApp servers", 500)
 			return
 		}
+		lastError = ""
 		code, err := client.PairPhone(ctx, phone, true, whatsmeow.PairClientChrome, "Chrome (Linux)")
 		if err != nil {
 			http.Error(w, err.Error(), 500)
 			return
 		}
 		pairCode = code
-		fmt.Printf("📱 Pairing code: %s\n", code)
+		digits := regexp.MustCompile(`[^0-9]`).ReplaceAllString(phone, "")
+		prefix := digits
+		if len(prefix) > 3 {
+			prefix = prefix[:3]
+		}
+		fmt.Printf("📱 %s pairing code issued for a number of %d digits starting with %s\n",
+			time.Now().Format("15:04:05"), len(digits), prefix)
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]string{"code": code})
 	})
@@ -3385,6 +3743,7 @@ func main() {
 		uiStateMutex.Lock()
 		wasActive := uiActive
 		uiActive = r.URL.Query().Get("active") == "1"
+		uiChat = r.URL.Query().Get("chat")
 		nowActive := uiActive
 		uiLastSeen = time.Now()
 		uiStateMutex.Unlock()
@@ -3509,11 +3868,63 @@ func main() {
 		}
 	})
 
+	registerWhatsupRoutes()
+
+	// Import messages prepared by an external converter: a JSON array of
+	// Message objects dropped into the data directory. Known IDs are kept,
+	// the file is removed once read.
+	http.HandleFunc("/import", func(w http.ResponseWriter, r *http.Request) {
+		name := filepath.Base(r.URL.Query().Get("file"))
+		if name == "." || name == "/" || !strings.HasSuffix(name, ".json") {
+			http.Error(w, "file=<name>.json required", 400)
+			return
+		}
+		data, err := os.ReadFile(name)
+		if err != nil {
+			http.Error(w, err.Error(), 404)
+			return
+		}
+		var batch []Message
+		if err := json.Unmarshal(data, &batch); err != nil {
+			http.Error(w, "invalid JSON: "+err.Error(), 400)
+			return
+		}
+		added, repaired := addMessagesBulk(batch)
+		os.Remove(name)
+		// Imported history is not news: it must not show up as unread
+		newest := map[string]int64{}
+		for _, m := range batch {
+			if m.Timestamp > newest[m.ChatJID] {
+				newest[m.ChatJID] = m.Timestamp
+			}
+		}
+		for chat, ts := range newest {
+			cs := getChatSettings(chat)
+			chatSettingsMutex.Lock()
+			if ts > cs.LastOpened {
+				cs.LastOpened = ts
+			}
+			chatSettingsMutex.Unlock()
+		}
+		saveChatSettings()
+		// The offer made after pairing is answered once an import ran
+		os.Remove(whatsupOfferFile)
+		fmt.Printf("📥 Import from %s: %d messages read, %d new, %d repaired\n", name, len(batch), added, repaired)
+		json.NewEncoder(w).Encode(map[string]int{"read": len(batch), "added": added, "repaired": repaired})
+	})
+
 	http.HandleFunc("/messages", func(w http.ResponseWriter, r *http.Request) {
 		jid := r.URL.Query().Get("jid")
 		w.Header().Set("Content-Type", "application/json")
 		if jid != "" {
-			json.NewEncoder(w).Encode(annotateSenders(getMessagesForChat(jid)))
+			list := getMessagesForChat(jid)
+			// limit=N keeps the newest N; the header tells the UI how
+			// many exist so it can offer the earlier ones
+			w.Header().Set("X-Total-Messages", strconv.Itoa(len(list)))
+			if n, err := strconv.Atoi(r.URL.Query().Get("limit")); err == nil && n > 0 && len(list) > n {
+				list = list[len(list)-n:]
+			}
+			json.NewEncoder(w).Encode(annotateSenders(list))
 		} else {
 			msgMutex.RLock()
 			json.NewEncoder(w).Encode(messages)
@@ -4227,6 +4638,8 @@ func main() {
 		w.Write([]byte("ok"))
 	})
 
+	registerMediaSaveHandler()
+	registerMediaStorageHandler()
 	http.HandleFunc("/download", func(w http.ResponseWriter, r *http.Request) {
 		msgID := r.URL.Query().Get("id")
 		fmt.Printf("⬇️ /download id=%s\n", msgID)
@@ -4316,7 +4729,7 @@ func main() {
 			}
 		}
 		msgMutex.Unlock()
-		go saveMessages()
+		scheduleSaveMessages()
 		// Ohne bump erfaehrt die Long-Polling-UI nie vom fertigen
 		// Download - die Blase blieb beim Platzhalter haengen
 		bumpEvent()
@@ -4487,6 +4900,9 @@ func main() {
 		prefsMutex.RLock()
 		SaveEncrypted(prefsFile, prefs)
 		prefsMutex.RUnlock()
+		if key == "media_storage" {
+			applyMediaStorage()
+		}
 		w.Write([]byte("ok"))
 	})
 
@@ -4596,7 +5012,7 @@ func main() {
 		if action == "unblock" {
 			act = events.BlocklistChangeActionUnblock
 		}
-		if _, err := client.UpdateBlocklist(ctx, types.NewJID(jidStr, types.DefaultUserServer), act); err != nil {
+		if _, err := client.UpdateBlocklist(ctx, types.NewJID(jidStr, types.DefaultUserServer), act, ""); err != nil {
 			http.Error(w, err.Error(), 500)
 			return
 		}
@@ -5334,7 +5750,7 @@ func main() {
 	})
 
 	http.HandleFunc("/permcheck", func(w http.ResponseWriter, r *http.Request) {
-		data, err := os.ReadFile("/usr/share/applications/harbour-whatsapp.desktop")
+		data, err := os.ReadFile("/usr/share/applications/harbour-badsapp.desktop")
 		d := string(data)
 		contacts := err == nil && strings.Contains(d, "Contacts;") && strings.Contains(d, "Privileged;")
 		// Die drei Medien-Marken EINZELN melden. Frueher gab es nur ein
@@ -5468,7 +5884,7 @@ func main() {
 			}
 			msgMutex.Unlock()
 			bumpEvent()
-			go saveMessages()
+			scheduleSaveMessages()
 		}
 		json.NewEncoder(w).Encode(map[string]int{"removed": removed})
 	})
@@ -5944,7 +6360,7 @@ func notifAppName() string {
 	n := prefs["app_name"]
 	prefsMutex.RUnlock()
 	if n == "" {
-		return "WhatsApp"
+		return "BadsApp"
 	}
 	return n
 }

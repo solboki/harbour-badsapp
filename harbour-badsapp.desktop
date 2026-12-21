@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=BadsApp
+Icon=harbour-badsapp
+Exec=sailfish-qml harbour-badsapp
+X-Nemo-Application-Type=silica-qt5
+
+[X-Sailjail]
+Permissions=Internet;Secrets;Contacts;Privileged;UserDirs;MediaIndexing;RemovableMedia;Location;Microphone;Audio;Camera;Sensors;
+OrganizationName=harbour
+ApplicationName=harbour-badsapp
+ExecDBus=/usr/bin/sailfish-qml harbour-badsapp
+

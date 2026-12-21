@@ -1,10 +1,12 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -105,9 +107,108 @@ type callSession struct {
 	Speaker   bool
 	Answered  bool // we answered (incoming) or the peer accepted (outgoing)
 	AudioErr  string
+	// Video: VideoWanted is set for a call placed or received as a video
+	// call; PeerOrient is the rotation announced by the other party
+	// (quarter turns); videoSeen once a picture of theirs arrived.
+	VideoWanted bool
+	PeerOrient  int
+	videoSeen   bool
+	// Group calls: the latest roster, without ourselves.
+	Group        bool
+	Participants []callParticipant
 	audio     *callAudio
 	notifID   uint32
 	mu        sync.Mutex
+}
+
+// callParticipant is one other member of a group call.
+type callParticipant struct {
+	Jid   string `json:"jid"`
+	IsLid bool   `json:"isLid"`
+	Name  string `json:"name"`
+	State string `json:"state"`
+}
+
+// wireGroup follows the roster of a group call.
+func (s *callSession) wireGroup() {
+	s.call.OnGroupState(func(g meowcaller.GroupCallState) {
+		own := ""
+		ownLid := ""
+		if client != nil && client.Store != nil {
+			if client.Store.ID != nil {
+				own = client.Store.ID.User
+			}
+			ownLid = client.Store.LID.User
+		}
+		list := make([]callParticipant, 0, len(g.Participants))
+		for _, p := range g.Participants {
+			pn := p.PN.ToNonAD()
+			if pn.IsEmpty() {
+				pn = resolvePN(p.JID.ToNonAD(), types.EmptyJID)
+			}
+			if pn.User == "" || pn.User == own || pn.User == ownLid || p.JID.User == ownLid {
+				continue
+			}
+			isLid := pn.Server == types.HiddenUserServer
+			alt := ""
+			if p.JID.User != pn.User {
+				alt = p.JID.User
+			}
+			list = append(list, callParticipant{
+				Jid: pn.User, IsLid: isLid,
+				Name: callDisplayName(pn.User, alt, isLid), State: p.State,
+			})
+		}
+		s.mu.Lock()
+		s.Group = true
+		s.Participants = list
+		s.mu.Unlock()
+		bumpEvent()
+	})
+}
+
+// addParticipant invites one more person into the running call.
+func (s *callSession) addParticipant(user string) error {
+	if s.call == nil || s.phase() != "active" {
+		return fmt.Errorf("the call is not established yet")
+	}
+	target := user
+	if !strings.Contains(target, "@") {
+		target = user + "@" + types.DefaultUserServer
+	}
+	c, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	return s.call.AddParticipant(c, target)
+}
+
+// accountPrefix is the sign of this account, put before a name in call
+// notifications when several accounts are in use.
+func accountPrefix() string {
+	if acct, several := ownAccount(); several && acct.Emoji != "" {
+		return acct.Emoji + " "
+	}
+	return ""
+}
+
+// slotArg is the account slot as an argument for a notification action.
+func slotArg() string {
+	return " string:'" + strconv.Itoa(accountSlot) + "'"
+}
+
+// avatarHint adds the picture of a contact or group to notification hints.
+// With fetch the picture is downloaded when it is not on the phone yet;
+// a ringing call must not wait for that.
+func avatarHint(hints map[string]dbus.Variant, jid string, fetch bool) {
+	if jid == "" {
+		return
+	}
+	path := getAvatar(jid)
+	if path == "" && fetch {
+		path = downloadAvatar(jid)
+	}
+	if path != "" {
+		hints["image-path"] = dbus.MakeVariant(path)
+	}
 }
 
 func initCalls() {
@@ -262,10 +363,20 @@ func (s *callSession) wire() {
 		}
 		s.mu.Unlock()
 		s.startAudio()
+		// A video call we placed or answered: our camera goes on with it
+		if c.IsSendingVideo() {
+			vbridge.mu.Lock()
+			vbridge.cameraOn = true
+			vbridge.mu.Unlock()
+			vbridge.toHelper('o', boolByte(true))
+			vbridge.announceOrientation(s)
+		}
 		mceCallState("active")
 		bumpEvent()
 	})
 	c.OnEnd(func(reason string) { s.finish(reason) })
+	s.wireVideo()
+	s.wireGroup()
 }
 
 func (s *callSession) startAudio() {
@@ -317,6 +428,7 @@ func (s *callSession) finish(reason string) {
 		audio.Close()
 	}
 	closeCallNotification(s)
+	vbridge.reset()
 	mceCallState("none")
 	s.logCall()
 	fmt.Printf("📞 call %s ended (%s)\n", s.ID, reason)
@@ -404,20 +516,22 @@ func notifyUncarriedCall(callID string, from types.JID) {
 	if err != nil {
 		return
 	}
-	gui := "harbour.harbour-whatsapp / harbour.whatsapp.Gui "
+	gui := "harbour.harbour-badsapp / harbour.badsapp.Gui "
+	shown := accountPrefix() + name
 	hints := map[string]dbus.Variant{
-		"x-nemo-preview-summary":       dbus.MakeVariant(title),
-		"x-nemo-preview-body":          dbus.MakeVariant(name),
+		"x-nemo-preview-summary":       dbus.MakeVariant(shown),
+		"x-nemo-preview-body":          dbus.MakeVariant(title),
 		"urgency":                      dbus.MakeVariant(byte(2)),
 		"x-nemo-display-on":            dbus.MakeVariant(true),
 		"x-nemo-feedback":              dbus.MakeVariant("chat"),
-		"x-nemo-remote-action-default": dbus.MakeVariant(gui + "openChat string:'" + pn.User + "'"),
-		"x-nemo-remote-action-decline": dbus.MakeVariant(gui + "declineUncarriedCall string:'" + callID + "'"),
+		"x-nemo-remote-action-default": dbus.MakeVariant(gui + "openChat string:'" + pn.User + "'" + slotArg()),
+		"x-nemo-remote-action-decline": dbus.MakeVariant(gui + "declineUncarriedCall string:'" + callID + "'" + slotArg()),
 	}
+	avatarHint(hints, pn.User, false)
 	obj := conn.Object("org.freedesktop.Notifications", "/org/freedesktop/Notifications")
 	var id uint32
 	c := obj.Call("org.freedesktop.Notifications.Notify", 0,
-		notifAppName(), uint32(0), "harbour-whatsapp", title, name,
+		notifAppName(), uint32(0), "harbour-badsapp", shown, title,
 		[]string{"default", "", "decline", declineLabel}, hints, int32(0))
 	if c.Err != nil {
 		fmt.Printf("📞 uncarried ring notification failed: %v\n", c.Err)
@@ -505,9 +619,12 @@ func notifyMissedCall(chatJid, name string) {
 	if title == "" {
 		title = "Missed WhatsApp call"
 	}
+	// As for messages: who called, after the sign of the account, is the
+	// headline; what happened is the line below.
+	name = accountPrefix() + name
 	hints := map[string]dbus.Variant{
-		"x-nemo-preview-summary": dbus.MakeVariant(title),
-		"x-nemo-preview-body":    dbus.MakeVariant(name),
+		"x-nemo-preview-summary": dbus.MakeVariant(name),
+		"x-nemo-preview-body":    dbus.MakeVariant(title),
 		// Same category as a chat notification. NOT x-nemo.call.missed:
 		// lipstick fills a category's defaults from its .conf file, and
 		// the call categories bring the ringtone feedback with them -
@@ -515,8 +632,9 @@ func notifyMissedCall(chatJid, name string) {
 		// the notification is closed, and a missed call never closes.
 		"category": dbus.MakeVariant("x-nemo.messaging.im"),
 		"x-nemo-remote-action-default": dbus.MakeVariant(
-			"harbour.harbour-whatsapp / harbour.whatsapp.Gui openChat string:'" + chatJid + "'"),
+			"harbour.harbour-badsapp / harbour.badsapp.Gui openChat string:'" + chatJid + "'" + slotArg()),
 	}
+	avatarHint(hints, chatJid, true)
 	// Sound and vibration follow the message switches, with the gentle
 	// chat feedback. Always set explicitly, even when empty: an absent
 	// hint would let the category defaults decide again.
@@ -530,7 +648,7 @@ func notifyMissedCall(chatJid, name string) {
 	hints["x-nemo-feedback"] = dbus.MakeVariant(strings.Join(fb, ","))
 	obj := conn.Object("org.freedesktop.Notifications", "/org/freedesktop/Notifications")
 	c := obj.Call("org.freedesktop.Notifications.Notify", 0,
-		notifAppName(), uint32(0), "harbour-whatsapp", title, name,
+		notifAppName(), uint32(0), "harbour-badsapp", name, title,
 		[]string{"default", ""}, hints, int32(-1))
 	if c.Err != nil {
 		fmt.Printf("📞 missed call notification failed: %v\n", c.Err)
@@ -622,6 +740,7 @@ func onIncomingCall(call *meowcaller.Call) {
 		return
 	}
 	s := newCallSession(call, false)
+	s.VideoWanted = call.IsVideo()
 	s.Phase = "ringing"
 	curCall = s
 	callSeen[s.ID] = true
@@ -642,7 +761,7 @@ func onIncomingCall(call *meowcaller.Call) {
 	bumpEvent()
 }
 
-func startCall(user string) (*callSession, error) {
+func startCall(user string, video bool) (*callSession, error) {
 	if callClient == nil || client == nil || !isConnected {
 		return nil, fmt.Errorf("not connected")
 	}
@@ -656,11 +775,17 @@ func startCall(user string) (*callSession, error) {
 	if !strings.Contains(target, "@") {
 		target = user + "@" + types.DefaultUserServer
 	}
-	call, err := callClient.Call(ctx, target)
+	call, err := callClient.CallWithOptions(ctx, target, meowcaller.CallOptions{Video: video})
 	if err != nil {
 		return nil, err
 	}
 	s := newCallSession(call, true)
+	s.VideoWanted = video
+	if video {
+		vbridge.mu.Lock()
+		vbridge.cameraOn = true
+		vbridge.mu.Unlock()
+	}
 	if s.Peer == "" || s.PeerIsLid && !strings.Contains(user, "@") {
 		// keep the number the user dialled as the chat key
 		s.Peer = user
@@ -726,21 +851,25 @@ func (s *callSession) notifyRinging() {
 	if title == "" {
 		title = "Incoming WhatsApp call"
 	}
-	gui := "harbour.harbour-whatsapp / harbour.whatsapp.Gui "
+	gui := "harbour.harbour-badsapp / harbour.badsapp.Gui "
+	shown := accountPrefix() + s.Name
 	hints := map[string]dbus.Variant{
-		"x-nemo-preview-summary":       dbus.MakeVariant(title),
-		"x-nemo-preview-body":          dbus.MakeVariant(s.Name),
+		"x-nemo-preview-summary":       dbus.MakeVariant(shown),
+		"x-nemo-preview-body":          dbus.MakeVariant(title),
 		"urgency":                      dbus.MakeVariant(byte(2)),
 		"x-nemo-display-on":            dbus.MakeVariant(true),
 		"x-nemo-feedback":              dbus.MakeVariant("ringtone"),
-		"x-nemo-remote-action-default": dbus.MakeVariant(gui + "openCall"),
-		"x-nemo-remote-action-answer":  dbus.MakeVariant(gui + "answerCall"),
-		"x-nemo-remote-action-decline": dbus.MakeVariant(gui + "declineCall"),
+		"x-nemo-remote-action-default": dbus.MakeVariant(gui + "openCall" + slotArg()),
+		"x-nemo-remote-action-answer":  dbus.MakeVariant(gui + "answerCall" + slotArg()),
+		"x-nemo-remote-action-decline": dbus.MakeVariant(gui + "declineCall" + slotArg()),
+	}
+	if !s.PeerIsLid {
+		avatarHint(hints, s.Peer, false)
 	}
 	obj := conn.Object("org.freedesktop.Notifications", "/org/freedesktop/Notifications")
 	var id uint32
 	call := obj.Call("org.freedesktop.Notifications.Notify", 0,
-		notifAppName(), uint32(0), "harbour-whatsapp", title, s.Name,
+		notifAppName(), uint32(0), "harbour-badsapp", shown, title,
 		[]string{"default", "", "answer", answerLabel, "decline", declineLabel}, hints, int32(0))
 	if call.Err != nil {
 		fmt.Printf("📞 ring notification failed: %v\n", call.Err)
@@ -788,7 +917,15 @@ func callStateJSON() map[string]interface{} {
 	if s.audio != nil {
 		micLevel, spkLevel = s.audio.Levels()
 	}
-	return map[string]interface{}{
+	st := s.videoState()
+	st["slot"] = accountSlot
+	st["group"] = s.Group
+	parts := s.Participants
+	if parts == nil {
+		parts = []callParticipant{}
+	}
+	st["participants"] = parts
+	for k, v := range map[string]interface{}{
 		"plugin":     pluginActive(),
 		"micLevel":   micLevel,
 		"spkLevel":   spkLevel,
@@ -806,7 +943,10 @@ func callStateJSON() map[string]interface{} {
 		"audioError": s.AudioErr,
 		"audioUp":    s.audio != nil,
 		"answered":   s.Answered,
+	} {
+		st[k] = v
 	}
+	return st
 }
 
 func writeCallJSON(w http.ResponseWriter, extra map[string]interface{}) {
@@ -839,12 +979,28 @@ func registerCallHandlers() {
 			writeCallJSON(w, map[string]interface{}{"error": "jid required"})
 			return
 		}
-		if _, err := startCall(jid); err != nil {
+		if _, err := startCall(jid, r.URL.Query().Get("video") == "1"); err != nil {
 			writeCallJSON(w, map[string]interface{}{"error": "Call failed: " + err.Error()})
 			return
 		}
 		writeCallJSON(w, map[string]interface{}{"ok": true})
 	})
+	http.HandleFunc("/call/add", func(w http.ResponseWriter, r *http.Request) {
+		jid := strings.TrimSpace(r.URL.Query().Get("jid"))
+		s := currentCall()
+		if jid == "" || s == nil {
+			writeCallJSON(w, map[string]interface{}{"error": "no call"})
+			return
+		}
+		if err := s.addParticipant(jid); err != nil {
+			fmt.Printf("📞 adding a participant to call %s failed: %v\n", s.ID, err)
+			writeCallJSON(w, map[string]interface{}{"error": err.Error()})
+			return
+		}
+		fmt.Printf("📞 invited a participant into call %s\n", s.ID)
+		writeCallJSON(w, map[string]interface{}{"ok": true})
+	})
+	registerVideoHandlers()
 	http.HandleFunc("/call/accept", func(w http.ResponseWriter, r *http.Request) {
 		s := currentCall()
 		if s == nil {

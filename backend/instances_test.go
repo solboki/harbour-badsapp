@@ -37,7 +37,7 @@ func TestAnotherInstanceDetection(t *testing.T) {
 		daemon bool
 	}{{"als Daemon", true}, {"als Kind-Backend der App", false}} {
 		isDaemon = role.daemon
-		boundPort = 8085
+		boundPort = 8185
 
 		t.Run(role.name+"/niemand sonst da", func(t *testing.T) {
 			if anotherInstanceConnected() {
@@ -46,7 +46,7 @@ func TestAnotherInstanceDetection(t *testing.T) {
 		})
 
 		t.Run(role.name+"/andere Instanz haelt die Session", func(t *testing.T) {
-			stop := serveStatus(t, 8087, true, !role.daemon)
+			stop := serveStatus(t, 8187, true, !role.daemon)
 			defer stop()
 			if !anotherInstanceConnected() {
 				t.Error("fremde verbundene Instanz nicht erkannt - beide wuerden um die Session kaempfen")
@@ -54,7 +54,7 @@ func TestAnotherInstanceDetection(t *testing.T) {
 		})
 
 		t.Run(role.name+"/andere Instanz ist NICHT verbunden", func(t *testing.T) {
-			stop := serveStatus(t, 8087, false, !role.daemon)
+			stop := serveStatus(t, 8187, false, !role.daemon)
 			defer stop()
 			if anotherInstanceConnected() {
 				t.Error("nicht verbundene Instanz blockiert uns faelschlich")
@@ -62,7 +62,7 @@ func TestAnotherInstanceDetection(t *testing.T) {
 		})
 
 		t.Run(role.name+"/eigener Port wird uebersprungen", func(t *testing.T) {
-			stop := serveStatus(t, 8085, true, role.daemon)
+			stop := serveStatus(t, 8185, true, role.daemon)
 			defer stop()
 			if anotherInstanceConnected() {
 				t.Error("haelt sich selbst fuer eine fremde Instanz - Dauerstandby waere die Folge")

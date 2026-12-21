@@ -70,7 +70,7 @@ def main():
     files = sys.argv[1:]
     if not files:
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        files = [os.path.join(root, "qml", "harbour-whatsapp.qml")]
+        files = [os.path.join(root, "qml", "harbour-badsapp.qml")]
     bad = 0
     for f in files:
         for obj, name, at in check(f):

@@ -244,7 +244,7 @@ func (s *SailfishSecrets) callWithTimeout(method string, timeout time.Duration, 
 }
 
 func InitSecrets() error {
-	secrets = &SailfishSecrets{pluginName: DEFAULT_PLUGIN, collectionName: "harbourwhatsapp"}
+	secrets = &SailfishSecrets{pluginName: DEFAULT_PLUGIN, collectionName: "harbourbadsapp"}
 
 	done := make(chan error, 1)
 	go func() {
@@ -411,7 +411,7 @@ func ClearAllSecrets() {
 	encryptionKey = nil
 }
 
-var collectionCandidates = []string{"harbourwhatsapp", "harbourwhatsapp2", "harbourwhatsapp3"}
+var collectionCandidates = []string{"harbourbadsapp", "harbourbadsapp2", "harbourbadsapp3"}
 
 // Key-Uebergabe zwischen Sailjail-Identitaeten: gehoert die Collection einer
 // anderen Identitaet (z.B. Terminal-Start), schreibt die ausgesperrte
@@ -427,6 +427,15 @@ var ErrKeyHandoverRequested = fmt.Errorf("key handover requested")
 var ErrKeyExported = fmt.Errorf("key exported for handover")
 
 const collectionNameFile = ".collection-name"
+
+// Written by the launcher when it copies the data of harbour-whatsapp
+const legacyKeyMarker = ".legacy-key-wanted"
+
+var legacyCollections = []string{"harbourwhatsapp2", "harbourwhatsapp3", "harbourwhatsapp"}
+
+func isLegacyCollection(name string) bool {
+	return strings.HasPrefix(name, "harbourwhatsapp") || strings.HasPrefix(name, "hwapp")
+}
 
 // listCollections liefert die im Plugin existierenden Collection-Namen.
 func (s *SailfishSecrets) listCollections() []string {
@@ -447,7 +456,7 @@ func (s *SailfishSecrets) listCollections() []string {
 
 // candidateNames baut die Suchreihenfolge: zuletzt benutzter Name (persistiert),
 // dann die festen Kandidaten, dann alle existierenden Collections, die nach
-// unseren dynamischen Namen aussehen (hwapp<zeit>). So geht ein einmal
+// unseren dynamischen Namen aussehen (hbapp<zeit>). So geht ein einmal
 // gewaehlter dynamischer Name nie mehr verloren.
 func candidateNames() []string {
 	seen := map[string]bool{}
@@ -461,11 +470,46 @@ func candidateNames() []string {
 	if data, err := os.ReadFile(collectionNameFile); err == nil {
 		add(strings.TrimSpace(string(data)))
 	}
+	// Further accounts keep their key in collections of their own: a
+	// logout deletes the collection, which must never be the one another
+	// account depends on.
+	slotPrefix := fmt.Sprintf("hbappslot%d", accountSlot)
+	if accountSlot > 0 {
+		var own []string
+		for _, n := range out {
+			if strings.HasPrefix(n, slotPrefix) {
+				own = append(own, n)
+			}
+		}
+		out = own
+		seen = map[string]bool{}
+		for _, n := range out {
+			seen[n] = true
+		}
+		add(slotPrefix)
+		add(slotPrefix + "b")
+		for _, n := range secrets.listCollections() {
+			if strings.HasPrefix(n, slotPrefix) {
+				add(n)
+			}
+		}
+		return out
+	}
 	for _, n := range collectionCandidates {
 		add(n)
 	}
+	// Data taken over from harbour-whatsapp is still encrypted with the
+	// key that application stored: look there too, once.
+	if _, err := os.Stat(legacyKeyMarker); err == nil {
+		for _, n := range legacyCollections {
+			add(n)
+		}
+	}
 	for _, n := range secrets.listCollections() {
-		if strings.HasPrefix(n, "hwapp") || strings.HasPrefix(n, "harbourwhatsapp") {
+		if strings.HasPrefix(n, "hbappslot") {
+			continue
+		}
+		if strings.HasPrefix(n, "hbapp") || strings.HasPrefix(n, "harbourbadsapp") {
 			add(n)
 		}
 	}
@@ -485,7 +529,12 @@ func exportKeyForHandover(ownCollection string, key []byte) (string, error) {
 		secrets.collectionName = prev
 		secrets.collectionVerified = false
 	}()
-	for _, target := range append([]string{"harbourwhatsapp2", "harbourwhatsapp3"}, fmt.Sprintf("hwapp%d", time.Now().Unix())) {
+	targets := append([]string{"harbourbadsapp2", "harbourbadsapp3"}, fmt.Sprintf("hbapp%d", time.Now().Unix()))
+	if accountSlot > 0 {
+		slotPrefix := fmt.Sprintf("hbappslot%d", accountSlot)
+		targets = []string{slotPrefix + "b", slotPrefix + "c", fmt.Sprintf("%st%d", slotPrefix, time.Now().Unix())}
+	}
+	for _, target := range targets {
 		if target == ownCollection {
 			continue
 		}
@@ -551,7 +600,18 @@ func GetOrCreateKey() ([]byte, error) {
 			}
 			fmt.Printf("🔐 Encryption key loaded from Sailfish Secrets (collection %s)\n", name)
 			rememberCollectionName(name)
-			if name == "harbourwhatsapp" {
+			if isLegacyCollection(name) {
+				// Keep a copy under our own name and leave the collection
+				// of the other application alone from now on
+				if target, eerr := exportKeyForHandover(name, key); eerr == nil {
+					rememberCollectionName(target)
+					os.Remove(legacyKeyMarker)
+					fmt.Printf("🔐 Key taken over from harbour-whatsapp into collection %s\n", target)
+				} else {
+					fmt.Printf("🔐 could not copy the taken-over key: %v\n", eerr)
+				}
+			}
+			if name == "harbourbadsapp" {
 				// Alt-Collection aus der Zeit vor AccessControl-None: sie ist
 				// an UNSERE Identitaet gebunden, der Daemon (oder eine andere
 				// Identitaet) kaeme nie heran. Einmalig in die offene
@@ -640,7 +700,10 @@ func GetOrCreateKey() ([]byte, error) {
 		// Keine DB (z.B. nach Reset), aber alle festen Namen fremd-besessen:
 		// dynamischen, garantiert eigenen Namen verwenden (alphanumerisch,
 		// <32 Zeichen - SQLCipher-Plugin-Regel)
-		secrets.collectionName = fmt.Sprintf("hwapp%d", time.Now().Unix())
+		secrets.collectionName = fmt.Sprintf("hbapp%d", time.Now().Unix())
+		if accountSlot > 0 {
+			secrets.collectionName = fmt.Sprintf("hbappslot%dt%d", accountSlot, time.Now().Unix())
+		}
 		secrets.collectionVerified = false
 		fmt.Printf("🔐 All fixed collection names foreign-owned - using dynamic name %s\n", secrets.collectionName)
 	}

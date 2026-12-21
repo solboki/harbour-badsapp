@@ -1,3 +1,37 @@
+# BadsApp
+
+Native WhatsApp client for Sailfish OS with several accounts, a unified
+inbox, voice and video calls, and notifications while the application is
+closed. BadsApp is a linked device of an existing WhatsApp account; it is
+not affiliated with WhatsApp or Meta.
+
+BadsApp is derived from [harbour-whatsapp](https://github.com/smatkovi/harbour-whatsapp)
+by smatkovi (MIT) and keeps its history. What it adds:
+
+- several accounts, each with its own name, sign and colour, and a unified
+  inbox;
+- pairing by QR code as well as by code, with a country selector;
+- a background service (Rust, `service/`) that keeps one backend per account
+  running, so that notifications arrive while the application is closed;
+- video calls (`video_helper.py`: camera and decoder through GStreamer),
+  adding a participant to a call, calls from the pulley menu;
+- saving, forwarding and sharing received media, media on the memory card;
+- the interface in 46 languages (`qml/translations.js`, maintained with
+  `tools/translations.py`).
+
+`third_party/meowcaller` is a copy of
+[meowcaller](https://github.com/purpshell/meowcaller) (MIT) at the revision
+required by `backend/go.mod`, with one addition: the rotation of outgoing
+video (`badsapp_orientation.go`).
+
+Package name: `harbour-badsapp`. Install a built RPM with
+`devel-su rpm -U harbour-badsapp-*.rpm`.
+
+The rest of this document comes from harbour-whatsapp and still describes
+its build; names and paths there refer to the original project.
+
+---
+
 # harbour-whatsapp
 
 Native WhatsApp client for Sailfish OS using whatsmeow library.

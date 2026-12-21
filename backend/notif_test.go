@@ -41,8 +41,8 @@ func TestNotifAppNameFollowsSetting(t *testing.T) {
 	prefsMutex.Lock()
 	delete(prefs, "app_name")
 	prefsMutex.Unlock()
-	if got := notifAppName(); got != "WhatsApp" {
-		t.Errorf("ohne Einstellung erwartet WhatsApp, bekommen %q", got)
+	if got := notifAppName(); got != "BadsApp" {
+		t.Errorf("ohne Einstellung erwartet BadsApp, bekommen %q", got)
 	}
 
 	prefsMutex.Lock()

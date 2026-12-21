@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=BadsApp Daemon
+Icon=harbour-badsapp
+Exec=/usr/bin/harbour-badsapp-daemon
+NoDisplay=true
+
+X-Maemo-Service=harbour.badsapp.backend
+
+[X-Sailjail]
+Permissions=Internet;Secrets;Contacts;Privileged;UserDirs;MediaIndexing;RemovableMedia;Location;Microphone;Audio;Sensors;
+OrganizationName=harbour
+ApplicationName=harbour-badsapp

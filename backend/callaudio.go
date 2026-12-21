@@ -232,8 +232,8 @@ func openCallAudio(managed bool) (*callAudio, error) {
 	// the connection attempt itself wake it up. Only a lasting failure
 	// means the sandbox really cannot reach it.
 	opts := []pulse.ClientOption{
-		pulse.ClientApplicationName("harbour-whatsapp"),
-		pulse.ClientApplicationIconName("harbour-whatsapp"),
+		pulse.ClientApplicationName("harbour-badsapp"),
+		pulse.ClientApplicationIconName("harbour-badsapp"),
 		pulse.ClientTimeout(5 * time.Second),
 	}
 	if srv := pulseServerString(); srv != "" {

@@ -74,7 +74,7 @@ qml_syntax() {
         echo "qmllint nicht gefunden - uebersprungen"
         return 0
     fi
-    n=$("$lint" "$ROOT/qml/harbour-whatsapp.qml" 2>&1 | grep -cE "Expected|syntax error|Could not parse")
+    n=$("$lint" "$ROOT/qml/harbour-badsapp.qml" 2>&1 | grep -cE "Expected|syntax error|Could not parse")
     echo "Syntaxfehler: $n"
     [ "$n" = "0" ]
 }

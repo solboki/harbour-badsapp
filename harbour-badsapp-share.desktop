@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=BadsApp
+Icon=harbour-badsapp
+Exec=sailfish-qml harbour-badsapp
+X-Nemo-Application-Type=silica-qt5
+NoDisplay=true
+X-Share-Methods=whatsapp_share;
+
+[X-Sailjail]
+Permissions=Internet;Secrets;Contacts;Privileged;UserDirs;MediaIndexing;RemovableMedia;Location;Microphone;Audio;Sensors;
+OrganizationName=harbour
+ApplicationName=harbour-badsapp
+
+[X-Share Method whatsapp_share]
+Description=Send to WhatsApp...
+Description[de]=An WhatsApp senden...
+Capabilities=text/x-url;text/plain;text/*;image/*;video/*;audio/*;application/*
+SupportsMultipleFiles=yes
